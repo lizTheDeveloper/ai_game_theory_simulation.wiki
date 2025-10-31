@@ -3059,6 +3059,43 @@ state.history.exogenousShocks?: Array<{
 - **Files**: `autonomous-worker.sh` (lines 289-368)
 - Commit: fb6867d (Oct 30, 2025)
 
+**Autonomous Worker Auto-Update** ✅ DOCUMENTED
+- **Self-updating Claude Code**: Worker automatically updates to latest Claude Code version before each run
+- **Pre-flight check**: Update runs during PRE-FLIGHT CHECKS phase (before task selection)
+- **Graceful fallback**: If update fails, continues with existing version (logged as warning)
+- **Version logging**: Records Claude Code version after update attempt
+- **Implementation**:
+  - Removes old version: `sudo rm -rf /usr/lib/node_modules/@anthropic-ai/claude-code`
+  - Installs latest: `sudo npm i -g @anthropic-ai/claude-code`
+  - Verifies: `claude --version`
+  - Suppresses npm output to keep logs clean
+- **Benefits**:
+  - Always uses latest Claude Code features and bug fixes
+  - Eliminates manual update maintenance
+  - Ensures consistency across autonomous runs
+  - Reduces risk of version-related issues
+- **Location**: `autonomous-worker.sh` (lines 79-86, in PRE-FLIGHT CHECKS)
+- Commit: 14c8a3e (Oct 31, 2025)
+
+**Autonomous Worker GitHub Issue Alerts** ✅ DOCUMENTED
+- **Automatic failure notifications**: Worker creates GitHub issues when Claude execution fails or times out
+- **Timeout detection**: Creates issue when execution exceeds 25 minutes (exit code 124)
+- **Failure detection**: Creates issue for any non-zero exit code from Claude execution
+- **Issue metadata**:
+  - Timestamp and duration of run
+  - Branch name
+  - Exit code
+  - Log file path (`logs/autonomous/worker_TIMESTAMP.log`)
+- **Labels**: `autonomous-worker` + `timeout` or `failure`
+- **Graceful fallback**: If `gh` CLI unavailable, logs warning but continues execution
+- **Benefits**:
+  - Get notified via GitHub when autonomous worker has problems
+  - Centralized failure tracking across autonomous runs
+  - Easy access to logs and debugging info
+  - No silent failures - every problem creates actionable issue
+- **Location**: `autonomous-worker.sh` (lines 264-299, Claude execution error handling)
+- Commit: 9496601 (Oct 31, 2025)
+
 ---
 
 ## 📚 Recent Research & Plans Reference (Oct 16-17, 2025)
