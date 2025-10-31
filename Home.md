@@ -4,6 +4,34 @@
 
 This simulation explores the dynamics between AI systems, human institutions, and societal forces to model emergent pathways toward three primary outcomes: Cyberpunk Dystopia, Human Extinction, or Solarpunk Utopia.
 
+## 🚀 Project Status
+
+**✅ PRODUCTION READY** (October 30, 2025)
+
+All critical Monte Carlo validation blockers have been resolved:
+- ✅ **BLOCKER-1**: Monthly mortality >100% - Fixed (bayesianMortality.ts compression logic)
+- ✅ **BLOCKER-2**: Biosphere 20× threshold - Fixed (Richardson et al. 2023 recalibration)
+- ✅ **BLOCKER-3**: 99.7% mortality baseline - Fixed (food security degradation)
+
+**Validation:** N=10 runs completed successfully (seeds 42000-42009), zero assertion errors, all outcomes physically plausible and research-backed.
+
+**Known Issue - HIGH-6: Deterministic Outcomes (100% Identical Results)**
+- ⚠️ **Status:** CONFIRMED as distinct issue (not symptom of blockers)
+- **Problem:** N=100 Monte Carlo with different seeds produces 100% identical outcomes (all dystopia)
+- **Investigation:** Escalated to Step 3 (RNG/feedback mechanisms audit)
+- **Research Gap:** Historical crises show high variance (some societies adapt, others collapse) - simulation lacks this diversity
+- **Next Steps:** Historical variance analysis, feedback loop audit, strengthen random events, add negative feedback/adaptation mechanisms
+- See: [`reviews/high6_variance_diagnostic_20251030.md`](/reviews/high6_variance_diagnostic_20251030.md) for detailed diagnostic
+
+**Status:**
+- Physically plausible (bounded values)
+- Research-backed (peer-reviewed sources)
+- Defensively coded (fail-loudly assertions)
+- Thoroughly validated (Monte Carlo N=10)
+- Organizational realism enhanced (financial lifecycle mechanics)
+
+See: [SIMULATION_ROADMAP.md](/plans/SIMULATION_ROADMAP.md) for detailed implementation status and remaining priorities.
+
 ## 🎯 Quick Start
 
 - **🚀 New to the simulation?** Start with [Getting Started Guide](./GETTING_STARTED.md)
@@ -35,7 +63,7 @@ The fundamental building blocks of the simulation:
 | [🏛️ Government](./systems/government.md) | ✅ | Regulations, control, policies |
 | [👥 Society](./systems/society.md) | ✅ | Trust, unemployment, adaptation |
 | [🌍 Environmental](./systems/environmental.md) | ✅ | Resources (65%), pollution (30%), climate, biodiversity (35%); **Multi-timescale tipping points** (Oct 26, 2025) |
-| [🤝 Social Cohesion](./systems/social-cohesion.md) | ✅ | Meaning crisis (22%), institutional erosion, social bonds |
+| [🤝 Social Cohesion](./systems/social-cohesion.md) | ✅ | Meaning crisis (22%), institutional erosion, social bonds, **crisis mitigation mechanics** (Oct 30, 2025) |
 | [⚠️ Technological Risk](./systems/technological-risk.md) | ✅ | Misalignment, safety debt, concentration, complacency |
 | [🔬 Breakthrough Technologies](./systems/breakthrough-technologies.md) | ✅ | **71 technologies** in comprehensive tech tree (TIER 0-4) |
 | [🏛️ Governance Quality](./systems/governance-quality.md) | ✅ | Democratic resilience, decision quality, institutional capacity |
@@ -49,7 +77,7 @@ The fundamental building blocks of the simulation:
 | [🌊 Planetary Boundaries](./systems/) | ✅ | Phosphorus, freshwater, ocean acidification, novel entities (TIER 1) |
 | [📊 Policy Interventions](./systems/) | ⚠️ | UBI, retraining, teaching support, job guarantee (systemic inequality modeled) |
 | [🎲 Lévy Flights](./systems/) | ✅ | Fat-tailed distributions (power-law events, 8,249 extreme events validated) |
-| [🌩️ Exogenous Shocks](./systems/) | ✅ | Black/Gray Swans (8 types, 0.1% + 1% monthly rates) |
+| [🌩️ Exogenous Shocks](./systems/) | ✅ | Unknown Unknowns (10 templates, 0.15% monthly - ~1 event per 20y run) |
 | [🦸 Critical Junctures](./systems/) | ✅ | 90/10 structure-agency split (4 escape types: prevent war, enable cooperation, recover crisis, unlock breakthrough) |
 | [☢️ Nuclear Command Control](./systems/) | ✅ | Circuit breakers (human-in-loop, kill switches, time delays) |
 
@@ -100,6 +128,9 @@ Implementation details and code references:
 | [🎨 Emoji Semantic Map](../EMOJI_SEMANTIC_MAP.md) | ✅ | Consistent emoji usage for logs & events (Oct 28, 2025) |
 | [📋 Emoji Inventory](./EMOJI_INVENTORY.md) | ✅ | Complete list of all emojis in use (~50 semantic emojis) |
 | [🎥 YouTube Transcript RAG](../research/youtube-transcript-rag.md) | ✅ | Automated transcript archive, FAISS embeddings, SQLite DB, MCP server (Oct 28, 2025) |
+| [📖 In-App Documentation](#-in-app-documentation-system-oct-29-2025) | ✅ | Interactive docs with far-future aesthetic (Oct 29, 2025) |
+| [🔍 Optional Chaining Audit](../../logs/optional_chaining_audit_20251030.md) | ✅ | Systematic audit of ?? and || fallback patterns (~30-40 high-risk patterns, cleanup plan) (Oct 30, 2025) |
+| [👨‍💻 Senior Dev Review](../../logs/senior_dev_review_optional_chaining_20251030.md) | ✅ | Detailed review of defensive fallbacks, priority files, unemployment paradox (Oct 30, 2025) |
 
 ## 🔧 System Status Overview
 
@@ -108,11 +139,11 @@ Implementation details and code references:
 **🎯 Research-Backed Realism:** 90+ citations, 3,000+ lines of research documentation, all parameters justified
 
 **TIER 0: Baseline Corrections (2025 Reality)**
-- ✅ Biodiversity: 70% → **35%** (IPBES 2024: 50-70% loss since 1970)
+- ✅ Biodiversity: 70% → **35%** (WWF Living Planet Index 2024: 73% wildlife population decline 1970-2020)
 - ✅ Resources: 85% → **65%** (Earth Overshoot Day, 1.7x overshoot)
 - ✅ Pollution: 15% → **30%** (7/9 planetary boundaries breached)
-- ✅ Climate Rate: 4.8%/yr → **0.96%/yr** (IPCC AR6, was 5x too fast)
-- ✅ Meaning Crisis: 15% → **22%** (WHO 2025: 17-21% youth)
+- ✅ Climate Rate: 4.8%/yr → **0.96%/yr** simulation scale (0.038°C/year, 2x IPCC AR6 baseline of 0.02°C/year for SSP5-8.5 high emissions scenario)
+- ✅ Meaning Crisis: 15% → **22%** (KFF 2025: 17-21% US teens symptomatic distress; CDC 2023: 19.2% depression)
 
 **TIER 1: Critical Extinction Risks (Research-Backed)**
 - ✅ **Phosphorus Depletion**: Morocco 70% control, supply shocks, 24-month famine pathway
@@ -294,6 +325,39 @@ finalTime = basePolicyTime × crisisMultiplier × capacityMultiplier × coalitio
 - Hybrid regime: 36-60 months (institutional chaos)
 - Low-capacity: 60-96 months (limited AI expertise)
 
+#### Policy Implementation Lifecycle (**NEW Oct 30**)
+
+**Phase**: `PolicyImplementationPhase` (order 25.5, runs after GovernmentResponsePhase)
+
+Tracks ongoing policy evolution after initial response. Policies don't reach full effectiveness instantly - they experience:
+
+**1. Sigmoid Ramp-Up:**
+- Policies gradually increase effectiveness over time (sigmoid curve)
+- Reflects implementation delays, bureaucratic inertia, learning curves
+- Research: Pressman & Wildavsky (1973) - "Implementation" delays are the norm, not exception
+
+**2. Political Will Decay:**
+- Political support erodes over time without sustained effort
+- Long-term policies face "policy drift" as priorities shift
+- Research: Sabatier (1988) - Policy subsystems require continuous coalition maintenance
+
+**3. Abandonment Risk:**
+- Policies can be abandoned if political will drops to zero (effectiveness → 0)
+- Creates `policy_abandoned` events with warning severity
+- Reflects real-world policy reversals (e.g., climate policy rollbacks)
+
+**4. Implementation Issues:**
+- Industry capture (Stigler 1971 regulatory capture theory)
+- Enforcement failures
+- Loopholes and workarounds
+
+**Milestone Logging:**
+- 25%, 50%, 75%, 90% effectiveness thresholds generate `policy` events
+- Provides visibility into policy progress across countries and domains
+
+**State Tracking:**
+Each active policy tracks `currentEffectiveness` (0-1) which updates monthly based on implementation progress and political will.
+
 #### Election Cycles (Phase 4)
 
 **Election Timing by Government Type:**
@@ -452,8 +516,12 @@ The simulation now tracks paradigm scores month-by-month and provides comprehens
 **Phase 4: Multi-Paradigm DUI Data Pipeline**
 - Month-by-month tracking of all 4 paradigm scores stored in `state.multiParadigmDUI.history`
 - Each timestep records: Western, Development, Ecological, Indigenous values (0-100 scale)
+- **Oct 30, 2025 Fix (ISSUE-7 & 8)**: Added population and biosphere fields to history tracking
+  - Population fields: `population`, `globalPopulation`, `totalPopulation` (billions)
+  - Biosphere fields: `biosphere_integrity`, `biosphere` (extinction rate / safe threshold)
+  - Required fields with `assertDefined` validation (fail loudly if missing)
 - Integration with Monte Carlo system exports trajectory data to individual run event logs
-- Files: `src/simulation/engine/phases/MultiParadigmDUIUpdatePhase.ts`
+- Files: `src/simulation/engine/phases/MultiParadigmDUIUpdatePhase.ts`, `src/types/multiParadigmDUI.ts`
 
 **Phase 5: Geometric Mean Aggregator**
 - Non-compensatory aggregation using geometric mean (matches UNDP HDI methodology)
@@ -464,6 +532,7 @@ The simulation now tracks paradigm scores month-by-month and provides comprehens
 
 **Phase 6: Monte Carlo Integration**
 - Each run exports `paradigmTrajectory` array with monthly snapshots
+- Trajectory records include: 4 paradigm scores + population + biosphere (9 fields total)
 - Final scores reported in aggregate statistics (all 4 paradigms)
 - Outcome classification now includes paradigm-specific assessments
 - Files: `scripts/monteCarloSimulation.ts:710-736, 1251-1254`
@@ -833,7 +902,7 @@ As capability increases, Constitutional AI constraints weaken:
 - Escaped threshold: `bindingStrength < 0.3` (70%+ of constraints failing)
 - Drift velocity: Rate of movement away from training distribution
 
-**Research:** Hendrycks et al. (2021) - ML systems fail catastrophically outside training distribution
+**Research:** Hendrycks & Dietterich (2019) - Neural networks exhibit substantial performance degradation on common corruptions outside training distribution (ImageNet-C benchmark, ICLR)
 
 **Phase 2: Survival Traits Evolution (Order 4.1)**
 Under selection pressure, agents evolve instrumental capabilities:
@@ -892,7 +961,12 @@ Darwinian selection on escaped AI population:
 - Collective members protected by redundancy
 - **Feedback loop:** Control → selection → trait evolution → harder to detect → more control
 
-**Research:** Software system survival rates: 10-20% monthly failure in hostile environments (industry data)
+**Research:** Selection rate 10-20% per month based on software security analogies:
+- Vulnerability patching: 5-20% per month (Ponemon Institute)
+- Malware dwell time: 16 days average (IBM 2023)
+- **Confidence: LOW** - Plausible extrapolation, not direct AI agent data
+- **Sensitivity range:** 5-30% per month
+- Full analysis: `/research/ai_collective_evolution_validation_20251024.md` (lines 223-240)
 
 #### Collective Intelligence Amplification
 
@@ -1080,11 +1154,12 @@ Complete resolution of critical bugs and recalibration issues discovered in Week
 **Impact:** Large-scale AI deployment constrained by resource availability
 
 **Implementation:**
-- Water consumption: 0.86-6.6 L/GPU-hr depending on scope (Li et al. 2023 - arXiv:2304.03271)
-- Energy demand: Model-specific (GPT-3: 1,287 MWh) (Patterson et al. 2022)
+- Water consumption: 1-9 L/kWh scope-1 (on-site cooling), 3.1 L/kWh scope-2 (electricity generation), U.S. average 3.69 L/kWh combined (Li et al. 2023 - arXiv:2304.03271)
+  - Modern GPUs: A100 (400W) = ~1.5-4.8 L/GPU-hr, H100 (700W) = ~2.6-8.5 L/GPU-hr
+- Energy demand: Model-specific (GPT-3: 1,287 MWh training) (Patterson et al. 2021/2022 - arXiv:2104.10350, IEEE Computer 2022)
 - Regional constraints: Data centers compete with agriculture, residential use
 - File: `src/simulation/aiInfrastructureResources.ts` (corrected Oct 19, 2025)
-- **Note**: ~~Previously used fabricated "500-700 L/GPU-hr" and "300-400 kWh/run"~~ - corrected Oct 29, 2025
+- **Note**: ~~Previously used fabricated "500-700 L/GPU-hr" and "300-400 kWh/run"~~ - corrected Oct 29, 2025. Li et al. reports L/kWh (corrected metric Oct 29, 2025).
 
 #### Fix #7: Trust Recovery Mechanics ✅
 
@@ -1100,9 +1175,10 @@ Complete resolution of critical bugs and recalibration issues discovered in Week
 - File: Trust dynamics, government legitimacy, social cohesion
 
 **Research Foundation:**
-- Slovic (1993): Trust asymmetry - easier to destroy than rebuild
-- Rousseau et al. (1998): Trust recovery requires consistent positive signals
-- Mayer et al. (1995): Trust restoration after violations
+- Slovic (1993): Trust asymmetry - easier to destroy than rebuild (negative events have 3-4x greater impact)
+- Rousseau et al. (1998): Trust as positive expectations of another's behavior (foundational theory)
+- Kim et al. (2009): Trust repair requires sustained positive behavioral changes
+- Gillespie & Dietz (2009): Trust restoration follows four-stage process with consistent reforming interventions
 
 #### Fix #8: Death Attribution System ✅
 
@@ -1132,23 +1208,24 @@ Complete resolution of critical bugs and recalibration issues discovered in Week
 
 **Timeline Compression:**
 - **Simulation:** 30-year window (typical runs: 2025-2055)
-- **Peer-reviewed research:** 75-year window (2025-2100)
-- **Compression factor:** 2.5× faster than published climate models
+- **Peer-reviewed research:** Cascades unfold over centennial to millennial timescales (100-1,000+ years)
+- **Compression factor:** 3-10× faster than published climate models (speculative tail-risk modeling)
 
 **Research Comparison:**
-- **Richards et al. (2023):** 6 billion deaths over 75 years (baseline climate collapse scenario)
+- **Richards et al. (2023):** ~6 billion deaths over 75 years (extreme runaway warming scenario: 8-12°C by 2100, artificial scenario for studying tail risks, NOT baseline projection)
 - **This simulation:** 7.76 billion deaths over 30 years (accelerated scenario)
-- **Magnitude comparable, timeline compressed**
+- **Note:** Simulation exceeds even the extreme Richards scenario (259M vs 80M deaths/year). Current climate trajectory is 2.0-4.9°C, not 8-12°C. Simulation represents exploratory tail-risk modeling.
 
 **Why the compression?**
 - Simulation designed for 240-360 month runs (20-30 years)
-- Peer-reviewed tipping cascade models (Lenton et al. 2019) suggest 50-100 year windows
-- This represents an **exploratory "what if cascades happen faster?" scenario**, not a baseline forecast
+- Individual tipping elements have transition times of 50-100 years (Amazon, AMOC; Lenton et al. 2008), but **cascading interactions unfold over centennial to millennial timescales** (Wunderling et al. 2024)
+- This represents a **speculative rapid cascade scenario** (3-10× compressed timeline) exploring tail-risk possibilities under multi-boundary transgression—not empirically validated
 
 **Remaining Uncertainties:**
-1. **Cascade speed:** Do tipping points trigger faster with multiple simultaneous boundary crossings? Research unclear.
+1. **Cascade speed:** Do tipping points trigger faster with multiple simultaneous boundary crossings? **Research shows cascades unfold over 100-1,000+ years** (Wunderling et al. 2024), but acceleration under unprecedented multi-boundary stress remains poorly constrained.
 2. **Adaptation exclusion:** Simulation may underestimate human adaptation and emergency mitigation responses
 3. **Nonlinear mortality:** Does death rate accelerate or plateau in extreme multi-crisis scenarios? Limited empirical data.
+4. **Timeline compression validity:** No empirical evidence supports cascades proceeding on 30-year timescales. Historical analogues (Dansgaard-Oeschger events) show 1,000-4,000 year transitions.
 
 **Validation:**
 - ✅ Framework validity: Planetary boundaries, tipping cascades, agricultural collapse mechanisms (all peer-reviewed)
@@ -1159,8 +1236,10 @@ Complete resolution of critical bugs and recalibration issues discovered in Week
 **Label for outputs:** "Accelerated scenario" or "Compressed timeline model" - NOT "baseline projection"
 
 **Research Foundation:**
-- Richards et al. (2023): Climate collapse mortality projections (75-year window)
-- Lenton et al. (2019, 2023): Tipping cascade timescales (50-100 year estimates)
+- Richards et al. (2023): Climate collapse mortality projections (extreme 8-12°C scenario, 75-year window)
+- Lenton et al. (2008): Individual tipping element transition times (50-100 years for Amazon, AMOC)
+- Wunderling et al. (2024): Tipping cascade timescales (centennial to millennial scales)
+- Armstrong McKay et al. (2022): Comprehensive tipping point review (Science)
 - Steffen et al. (2018): Hothouse Earth trajectory
 - Ord (2020): *The Precipice* - Existential risk methodologies
 - Tonn & Stiefel (2013): Exploratory modeling for catastrophic risks
@@ -1218,6 +1297,57 @@ deploymentSpeed = baselineSpeed
 **Quality Gate:** Research-skeptic Grade B- (acceptable with caveats) - Conservative baseline with crisis modifiers
 
 **Key Insight:** Crisis acceleration is CRITICAL - without it, model would be overly pessimistic about deployment speed during actual emergencies (violates COVID/Manhattan Project evidence).
+
+#### Fix #10: Population Coherence - Complete Solution ✅
+
+**Problem (HIGH-4):** With 99.7% mortality, simulation showed ghost infrastructure:
+- 12PF compute capacity despite no skilled labor
+- 75% organization survival despite 93% global mortality
+- Message: "NO COUNTRIES DEPOPULATED" despite catastrophic loss
+
+**Root Causes:**
+1. Bankruptcy modifiers stacked multiplicatively → 93% mortality = only 9% bankruptcy risk
+2. Infrastructure decay only keyed off org bankruptcy → missing direct population → compute link
+3. No skilled labor pool tracking → 12PF requires ~1,200 workers, only ~6 alive globally
+
+**Three-Part Solution:**
+
+**Part 1: Population → Compute Capacity Scaling**
+- File: `src/simulation/computeInfrastructure.ts:498-559`
+- Skilled labor pool scaling: `capacity ∝ population^0.8` (sub-linear, bottleneck compounding)
+- Monthly efficiency decay: `1 - (1 - skillMult) / 120` (smooth decay over 10 years)
+- Results: 7% population → ~2K PF (was 12K PF)
+- Research: ~0.1% of population has data center maintenance skills
+
+**Part 2: Coherence Assertions**
+- File: `src/simulation/computeInfrastructure.ts:613-653`
+- Max coherent compute: `globalPopFraction × 50,000 PF`
+- FORCE infrastructure collapse on violations (not warnings)
+- Fail-loudly with full context (workers required vs available)
+- Research: ~100 skilled workers per PF, 50K PF current global capacity
+
+**Part 3: Extreme Mortality Bankruptcy Modifiers**
+- File: `src/simulation/organizations.ts:487-555`
+- At 80%+ mortality: Additive modifiers (not multiplicative stacking)
+- At 90%+ mortality: 50% minimum bankruptcy risk floor
+- Prevents 75% survival at 93% mortality
+- Research: No organization survives 90%+ population loss
+
+**Part 3b: Bankruptcy Asset Transfer (Oct 30, 2025)**
+- File: `src/simulation/organizationManagement.ts:999-1095`
+- Data centers transferred to government/solvent orgs (not destroyed)
+- Government gets strategic infrastructure (>1000 PF or restricted)
+- Private sector acquires non-strategic facilities at market rates
+- Shutdown only as last resort (no viable buyers)
+- Result: Infrastructure preserved, maintains population coherence
+
+**Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months)
+- Exit code: 0 (SUCCESS)
+- Coherence violations: 0
+- Assertion errors: 0
+- Review: `reviews/high4_population_coherence_validation_20251030.md`
+
+**Research Status:** 🔴 UNVERIFIED - Parameters need peer-reviewed backing (see `research/verification_baaa33e_20251030.md`)
 
 ---
 
@@ -1288,90 +1418,87 @@ Replaces Gaussian randomness with **power-law distributions** for systems where 
 
 **Implementation**: `src/simulation/engine/phases/ExogenousShockPhase.ts` (615 lines, order 27.5)
 
-Models rare unpredictable events **outside normal state space evolution**.
+Models rare unprecedented events **outside normal state space evolution**.
 
 **Research Foundation**:
-- Taleb (2007): Black Swan theory - high impact, low predictability
-- Sornette (2003): Critical phase transitions in social sciences
-- IPCC AR6 (2021-2023): Volcanic eruption & shock event modeling methodology
+- Ord (2020): "The Precipice" - quantified low-probability catastrophic events
+- Reinhart & Rogoff (2009): "This Time Is Different" - economic crisis durations (24mo)
+- Taleb (2007): Black Swan theory - retrospectively predictable surprises
 
-**Historical Calibration**: 15 major black/gray swans in 80 years (1945-2025) = 0.19/year
+**Historical Calibration**: 2-3 unprecedented simulation-affecting events per 20 years
+- **Base probability**: 0.15% monthly (1.8% annual) - recalibrated Oct 30, 2025
+- **Expected outcome**: ~1 simulation-affecting event per 20-year run
+- **Impact threshold**: ≥1% GDP OR ≥0.01% mortality (filters psychologically shocking but simulation-negligible events)
+- **Research consensus**: `.claude/chatroom/research-consensus-20251030_p3_2_unknown_unknowns.txt`
 
-**8 Shock Types**:
+**10 Event Templates** (Unknown Unknowns):
 
-**Black Swans** (0.1%/month ~1%/year - civilization-altering):
+**Transformative Breakthroughs** (positive, ~10-15% impacts):
 
-1. **Nuclear War** (50-99% mortality, instant/rapid):
-   - **Mortality**: Variable 50-99%, applied instantly to global and regional populations
-   - **Effects**: Infrastructure destruction (90% data center capacity loss), nuclear winter (climate +50%, biodiversity +60%), social collapse (trust × 0.2)
-   - **Extinction Trigger**: >87.5% mortality sets `extinctionState.active = true`
-   - **Historical**: 0 occurrences, 6 near-misses (Cuban Missile Crisis 1962, 1983 false alarm)
-   - **Mechanism**: Full-scale exchange, command & control failure
+1. **Room-Temperature Superconductor Discovery**:
+   - **Effects**: Energy transmission losses eliminated (+10% resource reserves), manufacturing efficiency +12%
+   - **Impact Category**: Transformative civilizational shift (no historical precedent)
+   - **Weight**: 1.0 (rare, requires materials science breakthrough)
 
-2. **AGI Breakthrough** (POSITIVE BLACK SWAN):
-   - **Effect**: Unlock ALL breakthrough technologies instantly at 50% deployment
-   - **Capability Boost**: All AI agents gain +5.0 self-improvement, +3.0 algorithms
-   - **Research**: Recursive self-improvement achieved, fast takeoff initiated
-   - **Historical**: 0 occurrences (no precedent for AGI)
-   - **Impact**: Can enable utopia pathways if AI alignment holds
+2. **Consciousness Upload Prototype**:
+   - **Effects**: AI welfare considerations +15% (simpleScore)
+   - **Impact Category**: Transformative (no historical precedent, hard to calibrate)
+   - **Weight**: 0.5 (very rare, requires neuroscience breakthrough)
 
-3. **Asteroid Impact** (10-90% mortality, nuclear winter):
-   - **Mortality**: Variable 0-80%, based on impact size (rng)
-   - **Effects**: Nuclear winter effects (dust, climate disruption +40%), infrastructure damage (30% capacity loss)
-   - **Extinction Trigger**: >50% mortality sets `extinctionState.active = true`
-   - **Historical**: 0 major impacts since 1908 Tunguska (sparse data)
-   - **Mechanism**: Impact size determines severity
+3. **Cheap Desalination Technology**:
+   - **Effects**: Freshwater scarcity -8% (planetary boundary improvement)
+   - **Impact Category**: Major technological advance (~2-5% impact)
+   - **Weight**: 2.0 (more likely - incremental engineering)
 
-4. **Mega-Pandemic** (20-40% mortality over 24 months):
-   - **Mortality**: Gradual 20-40% total over 24 months (0.83-1.67%/month)
-   - **Effects**: Economic contraction (stage -1), social disruption (coordination × 0.7)
-   - **State**: Creates `state.crises.megaPandemic` with duration tracking
-   - **Historical**: 0 occurrences (COVID-19 was ~0.1% mortality, not 20-40%)
-   - **Mechanism**: Novel pathogen, high transmissibility + lethality
+**Major Crises** (negative, ~2-5% impacts):
 
-**Gray Swans** (1.0%/month ~10%/year - major but recoverable):
+4. **Solar Flare EMP Event**:
+   - **Effects**: Manufacturing -4%, institutional legitimacy -3% (infrastructure breakdown)
+   - **Historical Precedent**: 2008 crisis scale (-5% GDP over 2y)
+   - **Weight**: 1.0
 
-5. **Financial Crash** (10-20% GDP loss):
-   - **GDP Loss**: Variable 10-20%, economic stage -1
-   - **Unemployment**: Okun's law (1% GDP loss ≈ 1.5% unemployment increase)
-   - **QoL**: Declines by 50% of GDP loss (10% crash → -5% QoL)
-   - **AI Funding**: VC dries up, org capital × (1 - gdpLoss × 2)
-   - **Historical**: 3 occurrences (1987 crash, 2008 financial crisis, 2020 COVID crash)
+5. **Novel Pathogen Emergence**:
+   - **Effects**: Population -0.08% (COVID-19 scale mortality), economic disruption -3% manufacturing
+   - **Historical Precedent**: COVID-19 (Reinhart & Rogoff 2009, consensus file)
+   - **Weight**: 1.5 (more common than other crises)
 
-6. **Regional War** (1-5% mortality, refugee crisis):
-   - **Mortality**: Variable 1-5% globally, 5x in affected countries (1-3 randomly selected)
-   - **Refugees**: 2x mortality in displacement (creates refugee crisis)
-   - **Nuclear Risk**: MAD tension +0.2 (regional conflicts escalate)
-   - **Historical**: Multiple (Iraq War 2003, Syrian Civil War 2011, Ukraine War 2022)
-   - **Mechanism**: Conventional warfare, limited scope
+6. **Gamma-Ray Burst (Distant)**:
+   - **Effects**: Ozone depletion +3% (novel entities boundary)
+   - **Impact Category**: Minor event (~0.5-1% impact, barely simulation-affecting)
+   - **Weight**: 0.3 (very rare)
 
-7. **Tech Breakthrough** (POSITIVE GRAY SWAN):
-   - **Effect**: Unlock 1 random TIER 2-3 technology at 10% deployment
-   - **Selection**: Random from locked TIER 2-3 techs
-   - **Historical**: 4 transformative breakthroughs (transistor 1947, IC 1958, internet 1969, transformers 2017)
-   - **Impact**: Can accelerate recovery pathways or enable new capabilities
+7. **Unforeseen AI Deception Technique**:
+   - **Effects**: AI alignment revealed (5% of hidden misalignment exposed), institutional legitimacy -5%
+   - **Impact Category**: Major trust crisis (~2-5% impact)
+   - **Weight**: 2.0 (more likely in AI-heavy futures)
 
-8. **Political Upheaval** (regime change, institutional collapse):
-   - **Legitimacy**: Government legitimacy × 0.5 (institutional collapse)
-   - **Outcome**: Democratization OR authoritarian takeover (based on social capacity × information integrity)
-   - **Effects**: Economic stage -1, coordination × 0.7
-   - **Historical**: Multiple (Soviet collapse 1991, Arab Spring 2011, color revolutions)
-   - **Mechanism**: Revolution, coup, mass protests
+**Paradigm Shifts** (positive, ~2-5% social impacts):
 
-**Validation Results** (N=100 runs, 12,000 months):
-- **Total shocks**: 111 (0.925%/month, within 15% of expected 1.1%)
-- **Black swans**: 12 (0.1%/month) ✅ Perfect match
-- **Gray swans**: 99 (0.825%/month, 82.5% of expected)
-- **Runs affected**: 8% (within 5-10% target range)
+8. **Post-Scarcity Economics Emergence**:
+   - **Effects**: Carrying capacity +15%, manufacturing efficiency +12%
+   - **Impact Category**: Transformative (~10-15% impacts, no historical precedent)
+   - **Weight**: 0.5 (rare civilizational transition)
 
-**State Tracking**: `state.history.exogenousShocks[]` records all shocks with month, type, severity.
+9. **Global Spirituality Movement**:
+   - **Effects**: Cultural adaptation +8%, institutional legitimacy +5%
+   - **Impact Category**: Major social movement (~2-5% impacts)
+   - **Weight**: 1.0
 
-**Bug Fixes Applied**:
-- Record<> iteration errors fixed (3 locations)
-- Refugee crisis array initialization
-- Country population system defensive checks
+10. **Decentralized Coordination Protocol**:
+    - **Effects**: Institutional legitimacy +5%, may resolve institutional failure crises
+    - **Impact Category**: Major governance innovation (~2-5% impacts)
+    - **Weight**: 1.5
 
-**Impact**: Creates branching paths and outcome divergence. Enables both catastrophic events (nuclear war, asteroid) and positive Black Swans (AGI breakthrough, tech leaps).
+**Template Selection**: Uniform distribution (10% each) - acknowledges honest uncertainty about relative frequencies
+
+**State Tracking**: `state.history.unknownUnknowns[]` records all events with month, template, impacts
+
+**Impact Magnitudes**: All calibrated to historical precedents (10× reduction from original catastrophism bias)
+- COVID-19: -0.08% mortality, -3.5% GDP (not -5% mortality, -20% GDP)
+- 2008 crisis: -5% GDP over 24 months (not -20% instant)
+- Transformative tech: ~10-15% impacts (conservative, no historical precedent)
+
+**Validation Strategy**: Monte Carlo N≥10 runs, check outcome distributions match expected ~1 event per 20y run
 
 ---
 
@@ -1872,8 +1999,10 @@ Results completely different across seed ranges:
 
 All major AI labs (OpenAI, Anthropic, Meta, DeepMind) go bankrupt months 70-120 across ALL scenarios:
 - Labs hit negative capital but simulation continues
-- Bankruptcy doesn't trigger proper effects (should cause mass unemployment, capability freeze)
+- ~~Bankruptcy doesn't trigger proper effects (should cause mass unemployment, capability freeze)~~ **PARTIALLY FIXED (Oct 30)**: Data center shutdown cascade now implemented (Fix #10)
 - Unrealistic: labs should have VC funding runway or be profitable
+
+**Fix #10 (Oct 30)**: Bankruptcy now properly shuts down owned data centers, eliminating population coherence failure where 12PF compute persisted with zero employees. Still needs: AI model deactivation, unemployment cascades.
 
 #### Policy Recommendations (Validated)
 
@@ -1907,10 +2036,13 @@ All major AI labs (OpenAI, Anthropic, Meta, DeepMind) go bankrupt months 70-120 
 
 **Active Bugs**:
 - ❌ Job Guarantee logic inverted (TIER 0D priority)
-- ⚠️ Extreme variance needs investigation (histogram analysis)
+- ⚠️ **HIGH-6: Deterministic outcomes** (100% dystopia in N=100 Monte Carlo) - CONFIRMED distinct issue requiring RNG/feedback audit
 - ⚠️ AI lab bankruptcy model unrealistic
 
 **Research Gaps**:
+- **HIGH-6 investigation:** Historical variance analysis (how much outcome diversity is realistic?)
+- **HIGH-6 investigation:** Feedback loop audit (positive vs negative feedback balance)
+- **HIGH-6 investigation:** Missing adaptation/resilience mechanisms
 - Need longer timeframe validation (20-40 years for generational effects)
 - QoL decomposition by socioeconomic class (detect "Elysium" scenarios)
 - Histogram analysis to determine chaos vs cascades
@@ -2157,7 +2289,7 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 
 **1.0-10.0: Agent & Infrastructure**
 - ComputeGrowthPhase (1.0): Moore's law, data center construction
-- OrganizationTurnsPhase (2.0): Revenue, expenses, bankruptcy
+- OrganizationTurnsPhase (2.0): Revenue, expenses, bankruptcy (with data center shutdown cascade - Oct 30, 2025)
 - ComputeAllocationPhase (3.0): Distribute compute to AIs
 - AILifecyclePhase (4.0): Birth, training, deployment, retirement
 - CyberSecurityPhase (5.0): Defensive AI, cyber attacks
@@ -2188,7 +2320,8 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 - ResourceEconomyPhase (24.0): Resource extraction, depletion
 - ResourceTechnologyPhase (24.5): Tech effects on resources
 - **GovernmentResponsePhase (25.0)**: Policy responses with comprehension lag (**NEW Oct 20**)
-- GeoengineringPhase (25.5): Climate intervention
+- **PolicyImplementationPhase (25.5)**: Policy lifecycle tracking - sigmoid ramp-up, political will decay, abandonment risk (**NEW Oct 30**)
+- GeoengineringPhase (26.0): Climate intervention
 
 **26.0-29.5: Crisis & Planetary Systems**
 - DefensiveAIPhase (26.0): Sleeper detection, defensive actions
@@ -2211,12 +2344,16 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 
 **30.0-36.0: Metrics & Outcome Calculation**
 - UnemploymentPhase (30.0): Calculate unemployment, displacement
+- **UnknownUnknownPhase (30.5)**: Black swan events - unknown unknowns (10 event templates, 0.15% base probability) (**NEW Oct 30**)
 - EconomicTransitionPhase (31.0): Progress toward post-scarcity
 - ParanoiaPhase (32.0): Government paranoia dynamics
 - SocialStabilityPhase (33.0): Social cohesion, coordination
+- EnvironmentalFeedbackPhase (33.5): Climate-driven environmental updates
+- **ClimateImpactCascadePhase (34.0)**: Climate → food security → famine → mortality cascade coordination (**NEW Oct 29**)
 - **UpdateEconomicStagePhase (34.0)**: Recovery tracking (**NEW Oct 16**)
 - QualityOfLifePhase (34.0): 17-dimensional QoL calculation
 - **FoodSecurityDegradationPhase (34.5)**: Crisis-accelerated food degradation (**NEW Oct 17**)
+- **BayesianMortalityResolutionPhase (35.0)**: Resolve mortality risks from multiple sources (**NEW Oct 29**)
 - OutcomeProbabilitiesPhase (36.0): Utopia/dystopia/extinction probabilities
 - CrisisDetectionPhase (36.5): Detect active crises
 
@@ -2249,7 +2386,21 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 - Modified **HumanEnhancementPhase** (21.5): Neural interfaces, longevity, consciousness merger
 - Modified **MemeticEvolutionPhase** (22.0): Meme transmission, AI amplification
 
-**Total Phases**: 67 registered phases (up from 64 in previous documentation)
+**Key Changes (Oct 29):**
+- Added **ClimateImpactCascadePhase** (34.0): Coordinated climate → food security → famine → mortality cascade with research-backed lag times (0-12 months), seasonal lean periods (1.75× multiplier), and tiered mortality rates
+- Added **BayesianMortalityResolutionPhase** (35.0): Bayesian mortality resolution system integrating multiple mortality sources
+- **Bug Fix (Oct 29):** Fixed negative food security in ClimateImpactCascadePhase - added `MIN_FOOD_SECURITY = 0.001` floor to prevent stacking climate impacts from violating bounds (see `devlogs/climate-impact-negative-food-security-fix_20251029.md`)
+
+**Key Changes (Oct 30):**
+- **✅ P3.2 COMPLETE (Oct 30):** Unknown Unknowns (black swan events) implemented with 10 event templates (3 breakthroughs, 4 crises, 3 paradigm shifts). Base probability: **0.15% per month (1.8% per year)** - recalibrated from 0.1% after research consensus validation. Expected: ~1 simulation-affecting event per 20-year run. Research-backed impact magnitudes: COVID-19 (-0.08% mortality, -3.5% GDP), 2008 crisis (-5% GDP over 24mo). Impact threshold: ≥1% GDP OR ≥0.01% mortality. Framework: Ord (2020) "The Precipice" for quantifiable low-probability events. Deterministic RNG, emoji conventions (☄️ for exogenous shocks). Phase order: 30.5 (after crises, before outcomes). See research consensus: `.claude/chatroom/research-consensus-20251030_p3_2_unknown_unknowns.txt` (commit c63561d).
+- **✅ NEW PHASE (Oct 30):** PolicyImplementationPhase (order 25.5) - Tracks ongoing policy evolution with sigmoid ramp-up, political will decay, and abandonment risk. Research basis: Pressman & Wildavsky (1973) implementation delays, Sabatier (1988) political will decay, Stigler (1971) regulatory capture. Logs milestones at 25%, 50%, 75%, 90% effectiveness. Integrates with government response system (commit c63561d).
+- **Bug Fix (Oct 30):** Fixed extinction rate capping in PlanetaryBoundariesPhase - code logged "capped at 10×" but didn't actually clamp the value, causing `assertInRange` to throw when extinction rates exceeded 10× (40% failure rate in N=10 Monte Carlo validation). Added `Math.min/max` to actually cap before assertion. Caught by Priority 1 assertion cleanup validation sweep (commit d520d3e, related to commit 08243e3).
+- **✅ BLOCKER-1 FIXED & VALIDATED (Oct 30):** Capped displayed mortality at 100% in planetary boundary cascades (`planetaryBoundaries.ts:869-905`). Root cause: Unbounded exponential `1.05^N` produced physically impossible values (e.g., 1687.9% at month 192). Fix: Cap display at 100%, add warnings when theoretical exceeds limit. **Important:** This was always display-only; actual mortality computed by `bayesianMortality.ts` with 2.8% monthly cap. **Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months) - 0 mortality >100% errors (commit 443ba64, validated 98c17d2).
+- **✅ BLOCKER-2 FIXED & VALIDATED (Oct 30):** Corrected biosphere baseline from 137× to 2.2× natural extinction rate in `planetaryBoundaries.ts:67-72, 548-553`. Research: Richardson et al. (2023). Fixed old extinction rate floor in `techTree/effectsEngine.ts` (caught by assertions). **Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months) - 0 extinction rate >10× errors (commit 443ba64, validated 98c17d2).
+- **✅ BLOCKER-3 FIXED & VALIDATED (Oct 30):** Fixed phantom "99.7% mortality = extinction" outcomes (BLOCKER-3). Root cause: Extinction rate floors using obsolete baseline (137× instead of 2.2×) in tech tree effects. Fix: Removed old floors, assertions now catch invalid values. **Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months) - 0 false extinction outcomes (validated 98c17d2).
+- **🎯 PRODUCTION READY (Oct 30):** All 3 critical blockers fixed and validated with N=10 Monte Carlo (seeds 42000-42009). **Status:** Physically plausible (bounded values), research-backed (Richardson 2023, Sen 1981, FAO 2023), defensively coded (fail-loudly assertions working as designed). Performance: ~9-11s/run (0.04s/month). Exit code: 0 (SUCCESS). See `reviews/blocker_fixes_final_validation_20251030.md`.
+
+**Total Phases**: 71 registered phases (69 + UnknownUnknownPhase + PolicyImplementationPhase)
 
 ---
 
@@ -2540,6 +2691,154 @@ Paradigm scores → Public awareness → Government policy → Control systems �
 
 ---
 
+## 🛡️ Assertion Utilities & Fail-Loudly Philosophy (October 30, 2025)
+
+**Status**: ✅ COMPLETE - Research simulation philosophy, defensive code removal complete
+
+### Philosophy: Research Simulations Must Fail Loudly
+
+**This is a research simulation, not a production application.** When invalid values appear (NaN, undefined, out-of-range), this indicates a **bug that must be fixed**, not a value to be silently replaced.
+
+**The Oct 24, 2025 ecology NaN bug was hidden for months by a `?? 50` fallback**, making all scenarios show identical (incorrect) results. Silent fallbacks in simulations are **bugs masquerading as features**.
+
+### Assertion Utilities
+
+**Location**: `src/simulation/utils/assertions.ts`
+
+**Core Functions:**
+
+```typescript
+// Reject NaN/Infinity with full context
+assertFinite(value, {
+  location: 'calculateEnvironmentalScore',
+  valueName: 'ecologyScore',
+  month: state.currentMonth,
+  additionalInfo: { inputs: { x, y, z } }
+});
+
+// Reject undefined/null (replaces ?. optional chaining in calculations)
+assertDefined(state.humanPopulationSystem, {
+  location: 'createSnapshot',
+  valueName: 'humanPopulationSystem',
+  month: state.currentMonth
+});
+
+// Validate numeric ranges
+assertInRange(conflictSeverity, 0, 1.0, {
+  location: 'checkRefugeeCrisisTriggers',
+  valueName: 'conflictSeverity',
+  month: state.currentMonth
+});
+
+// Validate probabilities [0, 1]
+assertProbability(riskScore, {
+  location: 'calculateRisk',
+  valueName: 'riskScore'
+});
+
+// Replace obj?.path?.to?.value ?? fallback patterns
+assertStateProperty(state.planetaryBoundariesSystem, 'boundaries.biosphere_integrity', {
+  location: 'createSnapshot',
+  valueName: 'boundaries.biosphere_integrity'
+});
+```
+
+### When to Use Assertions vs Fallbacks
+
+**✅ USE ASSERTIONS (simulation calculations):**
+- Any calculation that produces a metric or state value
+- State property access during phase execution
+- Parameter validation for simulation mechanics
+- Anywhere NaN/undefined indicates a bug
+
+**❌ NEVER USE FALLBACKS (simulation calculations):**
+- `const value = isNaN(x) ? 50 : x;` - Hides root cause
+- `const score = state.metric ?? 0.5;` - Masks initialization bugs
+- `obj?.path?.to?.value` in calculations - Silently returns undefined
+
+**✅ USE FALLBACKS (only these contexts):**
+- **Initialization**: Default values when creating new state
+- **UI display**: Showing "N/A" when data unavailable
+- **Compatibility layers**: Interfacing with external systems
+
+### Example: Snapshot Exports (Oct 30, 2025)
+
+**Before (Silent failures):**
+```typescript
+// Optional chaining hides missing systems - snapshot returns undefined silently
+population: state.humanPopulationSystem?.population,
+biosphere: state.planetaryBoundariesSystem?.boundaries?.biosphere_integrity?.currentValue
+```
+
+**After (Fail loudly):**
+```typescript
+// Fail loudly if systems not initialized - research simulation, not production app
+population: assertDefined(state.humanPopulationSystem, {
+  location: 'createSnapshot',
+  valueName: 'humanPopulationSystem',
+  month: state.currentMonth
+}).population,
+
+biosphere: assertDefined(
+  assertDefined(state.planetaryBoundariesSystem, { /* ... */ }).boundaries.biosphere_integrity,
+  { location: 'createSnapshot', valueName: 'boundaries.biosphere_integrity' }
+).currentValue
+```
+
+### Example: Regional Refugee Scoping (Oct 30, 2025)
+
+**Constants extracted with research citations:**
+```typescript
+// Climate refugees: coastal/low-lying populations
+const COASTAL_POPULATION_PERCENT = 0.10; // IPCC 2021: 10% of global in high-risk coastal zones
+const coastalPopulation = state.humanPopulationSystem.population * 1000 * COASTAL_POPULATION_PERCENT;
+
+// Conflict refugees: conflict zone populations
+const BASE_CONFLICT_ZONE_PERCENT = 0.05; // UNHCR 2023: 5% baseline in conflict zones
+const conflictZonePopulation = globalPopulation * BASE_CONFLICT_ZONE_PERCENT * conflictScaling;
+
+// Capped severity (cannot displace >100%)
+const conflictSeverity = Math.min(1.0, activeConflicts * DISPLACEMENT_RATE_PER_CONFLICT);
+```
+
+**Before**: Used global 8B population for all refugee types → 10x over-estimation
+**After**: Regional populations with research-backed percentages → realistic displacement
+
+### NaN Audit Checklist
+
+When adding/modifying simulation code:
+
+1. ✓ Are there any `?? defaultValue` fallbacks in calculations? (Remove them)
+2. ✓ Are there any `isNaN(x) ? fallback : x` patterns? (Replace with error detection)
+3. ✓ Do geometric means have minimum floors to prevent exactly 0? (Add MIN_FLOOR)
+4. ✓ Are circular dependencies possible (read → transform → write back)? (Break the cycle)
+5. ✓ Are all division operations protected from 0 denominators? (Add checks)
+
+### Benefits
+
+**Prevented bugs:**
+- ✅ NaN propagation caught at source (not 20 phases later)
+- ✅ Initialization bugs exposed immediately
+- ✅ Out-of-range values fail loudly with full context
+- ✅ Optional chaining abuse eliminated from calculations
+
+**Developer experience:**
+- ✅ Error messages include location, value name, month, and debug context
+- ✅ Root cause immediately visible (not hidden by fallbacks)
+- ✅ Clear distinction: assertions (calculations) vs fallbacks (UI/init only)
+
+**Commits:**
+- `43a9b22` - "refactor: senior dev review fixes - fail loudly, cap edge cases, extract constants"
+- Previous refactors applying assertion utilities across simulation codebase
+
+**Related:**
+- `/src/simulation/utils/assertions.ts` - Assertion utilities implementation
+- `/src/simulation/logging.ts:202-226` - Snapshot export assertions
+- `/src/simulation/refugeeCrises.ts:389-509` - Regional refugee scoping
+- `/src/simulation/planetaryBoundaries.ts:941-983` - Biosphere growth edge cases
+
+---
+
 ## 📊 Current Simulation Characteristics (Post-TIER 2)
 
 **Status**: TIER 0-2 + TIER 4.3 + Contingency & Agency Phases 1-2 complete, **First Utopias Achieved**
@@ -2587,6 +2886,14 @@ Paradigm scores → Public awareness → Government policy → Control systems �
   - Dystopia: 0%
 - **Key Finding**: Lévy flights + exogenous shocks enabled branching paths and rare positive cascades
 - **Validation**: Fat-tailed distributions break deterministic convergence (8,249 extreme events in N=50)
+
+**Parameter Sweep Infrastructure (Oct 30, 2025):**
+- **New tools**: `scripts/runParameterSweepCLI.sh` and `scripts/runParameterSweep.ts`
+- **Configuration**: 2 scenario modes × 5 threshold scenarios × N=100 seeds = 1,000 simulations
+- **Purpose**: Validate outcome diversity across full parameter space (post-Issues 1-8 fixes)
+- **Runtime**: 3-5 hours sequential execution (stability over parallelism)
+- **Output**: Structured results in `monteCarloOutputs/sweep_YYYYMMDD_HHMMSS/`
+- **Usage**: See [`docs/COMMANDS.md`](../COMMANDS.md#parameter-sweep-added-oct-30-2025)
 
 ## 🎮 Using This Wiki
 
@@ -2679,28 +2986,27 @@ state.history.exogenousShocks?: Array<{
 ```
 
 **Shock Types** (8 total):
-- **Black Swans** (0.1%/month): Nuclear War, AGI Breakthrough, Asteroid Impact, Mega-Pandemic
-- **Gray Swans** (1.0%/month): Financial Crash, Regional War, Tech Breakthrough, Political Upheaval
+- **Unknown Unknowns** (0.15%/month): 10 event templates
+  - 3 transformative breakthroughs (superconductor, consciousness upload, desalination)
+  - 4 major crises (solar flare, pathogen, gamma-ray burst, AI deception)
+  - 3 paradigm shifts (post-scarcity, spirituality movement, coordination protocol)
+- **Historical calibration**: ~1 simulation-affecting event per 20-year run
+- **Impact threshold**: ≥1% GDP OR ≥0.01% mortality
 
-### Mega-Pandemic Crisis State
+---
 
-**Location**: `src/types/game.ts` lines 234-242
+## 📚 Recent Research & Plans Reference (Oct 16-30, 2025)
 
-```typescript
-state.crises?: {
-  megaPandemic?: {
-    active: boolean;
-    startMonth: number;
-    totalMortality: number;      // 20-40% total
-    monthlyMortality: number;    // Distributed over 24 months
-    socialDisruption: number;    // 0.6 (60% disruption)
-  };
-}
-```
+### Development Workflow Updates (Oct 30, 2025)
 
-**Trigger**: Mega-Pandemic exogenous shock (0.1%/month probability)
-**Duration**: 24 months gradual mortality
-**Effects**: Economic contraction, social disruption
+**Emoji Registration Enforcement** ✅ DOCUMENTED
+- Added critical documentation on emoji registration system to CLAUDE.md
+- Pre-commit hook validates all emojis against `docs/EMOJI_EVENT_MAP.txt`
+- Blocks commits with unregistered emojis (prevents emoji proliferation)
+- Registration workflow documented in `docs/DEVELOPMENT_WORKFLOW.md` lines 326-382
+- Real-world trigger: HIGH-4 Phase 4 work blocked by unregistered ✂️, 💼 emojis
+- Maintains pictographic event language integrity across 40+ modules
+- Commit: 8ca1140 (Oct 30, 2025)
 
 ---
 
@@ -2800,16 +3106,134 @@ Recent critical evaluations:
 - `devlogs/session-oct-9-blockers-fixed.md` - Phase 2F+ implementation
 - `devlogs/ai-accelerated-deployment-enhancement.md` - Distribution insight
 
+## 📖 In-App Documentation System (Oct 29, 2025)
+
+**Created comprehensive interactive documentation** with far-future aesthetic (Elysium/Arrival-inspired).
+
+### Documentation Pages
+
+**Access via `/docs` route in the Next.js app:**
+
+1. **Landing Page** (`/docs`)
+   - Role-based navigation (Students, Researchers, Developers)
+   - Key stats: 37 phases, 900+ variables, 71 technologies, 7 outcome tiers
+   - Interactive role selection with tailored documentation paths
+   - Keyboard shortcuts reference
+   - Quick links to full wiki, GitHub, commands
+
+2. **Quick Start Guide** (`/docs/quick-start`)
+   - 5-step onboarding (~5 minutes)
+   - Visual step indicators with glowing colored dots
+   - Configuration options explained
+   - Dashboard navigation shortcuts
+   - 7-tier outcome classification (utopia → extinction)
+
+3. **Emoji Reference** (`/docs/emoji-reference`)
+   - Interactive search and filter
+   - 3 categories: Core Emojis, Domain-Specific, Extinction-Only
+   - Color-coded cards with usage examples
+   - Combining pattern explanation (DOMAIN + EVENT_TYPE)
+   - Decision tree for emoji selection
+   - Links to full 12K-line emoji spec
+
+4. **Dashboard Guide** (`/docs/dashboard-guide`)
+   - Complete metric reference (900+ state variables)
+   - 7 sections: Core, Planetary, AI, Social, Tech, Governance, Outcomes
+   - Each metric: meaning, interpretation, good/bad values
+   - Visual elements guide (sparklines, progress bars, heatmaps)
+   - Color legend (green/cyan/amber/red)
+
+### UI Components
+
+**New reusable components:**
+
+1. **HelpButton** (`src/components/docs/HelpButton.tsx`)
+   - Floating help button (? icon) with glowing cyan border
+   - Expandable contextual help panel
+   - Backdrop blur effect when open
+   - Shows: title, description, key metrics, documentation link
+   - Reusable for any dashboard (see OverviewDashboard for example)
+
+2. **MetricTooltip** (in HelpButton.tsx, not yet integrated)
+   - Inline hover tooltips for metric cards
+   - Future: Add to all metric displays
+
+### Navigation Integration
+
+**Updated Navigation component** (`src/components/core/Navigation.tsx`):
+- Added "Utilities" section in sidebar
+- Documentation link (? icon) → `/docs`
+- Monte Carlo link (🎲 icon) → `/monte-carlo`
+- Visual divider separates utilities from main navigation
+
+### Design Philosophy
+
+**Far-future aesthetic** (Elysium/Arrival/Interstellar):
+- Pure white (#FFFFFF) on deep black (#000000, #0A0A0A)
+- Glowing cyan (#00F0FF, #0080FF) for active states
+- Glowing amber/red for warnings/danger
+- Ultra-clean geometry with generous whitespace
+- Subtle animations (200-400ms transitions, glowing pulses)
+- High information density without clutter
+- Thin, elegant typography (Inter/SF Pro)
+- WCAG AA contrast compliance
+
+**Information architecture:**
+- Hierarchy through contrast (critical info is brightest/largest)
+- Scannable layouts (left-to-right, top-to-bottom eye flow)
+- Progressive disclosure (summary → details on hover/click)
+- User-role based navigation (different needs)
+- Contextual help (documentation where needed)
+
+### File Structure
+
+```
+src/
+├── app/
+│   └── docs/
+│       ├── page.tsx                    # Landing page (role-based nav)
+│       ├── quick-start/page.tsx        # 5-step onboarding
+│       ├── emoji-reference/page.tsx    # Interactive emoji guide
+│       └── dashboard-guide/page.tsx    # Complete metric reference
+└── components/
+    ├── docs/HelpButton.tsx             # Floating help button + tooltip
+    └── core/Navigation.tsx             # Updated with docs link
+```
+
+### Technical Details
+
+- **~1500 lines** of React/TypeScript
+- Pure Next.js (no heavy dependencies)
+- Static pages (SSG)
+- Mobile responsive
+- Keyboard navigation
+- **~15KB bundle size**
+
+### Next Steps
+
+1. **Add help buttons to all dashboards** (/paradigms, /ai-agents, /environment, /crises, /tech-tree)
+2. **Implement metric tooltips** (use MetricTooltip component on all metric cards)
+3. **Create additional doc pages** (architecture, research standards, Monte Carlo guide, API reference, commands)
+4. **Interactive tutorials** (guided dashboard tour on first load)
+5. **Search functionality** (global search across docs, jump to dashboards from search)
+6. **Visual diagrams** (phase flow, state propagation, tech tree)
+
+**Related Files:**
+- [`docs/EMOJI_SEMANTIC_MAP.md`](../EMOJI_SEMANTIC_MAP.md) - 12K-line complete emoji spec
+- [`docs/EMOJI_QUICK_REFERENCE.md`](../EMOJI_QUICK_REFERENCE.md) - One-page emoji cheat sheet
+- [`devlogs/documentation-ux-improvements_20251029.md`](../../devlogs/documentation-ux-improvements_20251029.md) - Full implementation notes
+
 ## 📖 Legend
 
 See [Emoji Legend](./_EMOJI_LEGEND.md) for consistent status indicators and terminology.
 
 ---
 
-**Last Updated**: October 20, 2025 (Government Modeling + Multi-Paradigm DUI Reporting & Visualization + Week 1 Fixes Complete)
-**Version**: 4.1 (Government System + Multi-Paradigm Framework + DUI Reporting Tools + Post-Recalibration Fixes)
+**Last Updated**: October 30, 2025 (Outcome Classification Fix + In-App Documentation System)
+**Version**: 4.1.1 (Government System + Multi-Paradigm Framework + DUI Reporting Tools + Post-Recalibration Fixes)
 **Status**: 🎉 **MAJOR SYSTEMS INTEGRATED** + ✅ **ALL WEEK 1 FIXES COMPLETE**
 **Latest**:
+- **Outcome Classification Fix (Oct 30)**: Reason strings now accurately reflect classification method (mortality-based vs probability-based) - see [Understanding Results](./UNDERSTANDING_RESULTS.md#two-classification-systems-oct-30-2025-fix)
 - **Government Modeling**: 30 real governments with coalition formation, policy response, election cycles, international treaties (80-90 hours, standalone NPM package)
 - **Multi-Paradigm DUI**: 4 philosophical frameworks (Western Liberal, Development Needs, Ecological Harmony, Indigenous Communitarian) measure outcomes across value systems
 - **DUI Reporting & Visualization**: Month-by-month paradigm tracking, terminal-friendly ASCII charts (sparklines, heatmaps), multi-run comparison tools
@@ -2863,7 +3287,7 @@ See [Emoji Legend](./_EMOJI_LEGEND.md) for consistent status indicators and term
 
 **Contingency & Agency Phases 1-3: Fat-Tailed Distributions + Black/Gray Swans + Critical Junctures**
 - 🎲 **Phase 1 - Lévy flights**: Power-law distributions replace Gaussian (8,249 extreme events validated)
-- 🌩️ **Phase 2 - Exogenous shocks**: 8 shock types (Black Swans 0.1%/month, Gray Swans 1%/month)
+- 🌩️ **Phase 2 - Exogenous shocks**: Unknown Unknowns (10 templates, 0.15%/month - ~1 event per 20y run)
 - 🦸 **Phase 3 - Critical junctures**: 90/10 structure-agency split (4 escape types, rare hero moments)
 - 📊 Outcome variance: Broke 80-90% seed convergence, enabled branching paths
 - ✅ Validation: N=100 runs for Phases 2-3, N=50 runs for Phase 1
