@@ -71,6 +71,12 @@ interface Organization {
   // Projects (long-term investments)
   currentProjects: OrganizationProject[];
   computeAllocationStrategy: 'balanced' | 'focus_flagship' | 'train_new' | 'efficiency';
+
+  // NEW (Oct 30, 2025): Financial distress turnaround measures
+  workforceMultiplier?: number;      // [0,1] Cumulative layoffs (1.0 = full staff, 0.5 = 50% laid off)
+  rdBudgetMultiplier?: number;       // [0,1] R&D budget cuts (1.0 = full budget, 0.5 = 50% cut)
+  distressMeasuresTaken?: string[];  // Track measures (prevent duplicate actions same month)
+  lastDistressMonth?: number;        // Last month distress actions taken (progressive escalation)
 }
 ```
 
@@ -229,12 +235,130 @@ Organizations pay for:
 
 **Key Tension:** Must balance investment vs. profitability
 
+### Financial Distress & Corporate Restructuring (Oct 30, 2025)
+
+Organizations now use a **complete 4-phase corporate restructuring playbook** to avoid bankruptcy, with progressive cost-cutting measures before resorting to asset sales.
+
+**Financial Distress Triggers (need 2+ of 3):**
+1. **Cash crunch**: Capital < 6 months expenses (running out of runway)
+2. **Negative cash flow**: Monthly revenue < monthly expenses (losing money)
+3. **Profitability crisis**: Operating margin < 10%
+
+**Complete 6-Measure Turnaround Playbook:**
+
+**Phase 1 - Month 1: Initial Response (Less Drastic)**
+1. **R&D Budget Cuts (20-40%)**:
+   - Saves $9-10M/month (tech companies)
+   - Side effect: AI training timelines extended, breakthrough deployments delayed
+   - Deeper cuts (40%) if runway < 3 months
+2. **Executive Compensation Cuts (30%)**:
+   - Symbolic savings (~$1M/month)
+   - Improves morale vs layoffs
+
+**Phase 2 - Month 2: Project Rationalization**
+3. **Project Cancellations**:
+   - Cancel in-development AI model training projects
+   - Recover: `capitalInvested × (1 - cancellationPenalty) × (1 - progress)`
+   - Lowest-progress projects first (minimize sunk cost loss)
+   - Side effect: Lost competitive position
+
+**Phase 3 - Month 3: Workforce Reduction**
+4. **Initial Layoffs (10-15%)**:
+   - 10% if runway ≥ 3 months, 15% if desperate
+   - Saves $10-20M/month (45% of expenses are payroll)
+   - Side effect: Slower AI training (+5-15% time), reduced research capacity
+   - Tracked via `workforceMultiplier` (e.g., 0.85 = 15% laid off)
+
+**Phase 4 - Month 4: Asset Divestment**
+5. **Data Center Sales (1-2 facilities)**:
+   - Sell smallest/non-strategic data centers first
+   - Better price than bankruptcy (60% value vs 50%)
+   - Government gets first right of refusal for strategic assets
+   - Only if org has >1 data center
+
+**Phase 5 - Month 5+: Deep Cuts (Last Resort)**
+6. **Additional Layoffs (15-20%)**:
+   - WARNING: Approaching minimum viable workforce
+   - Last-ditch measure before bankruptcy
+
+**Side Effects Modeled:**
+- `workforceMultiplier` < 1.0 → Slower AI training (coordination overhead, reduced parallel experiments)
+- `rdBudgetMultiplier` < 1.0 → Delayed breakthrough deployments
+- Expense calculations adjust automatically (payroll and R&D are 45% and 20% of base expenses)
+
+**Example Success Case:**
+OpenAI with $50M capital, $51.8M monthly expenses → 0.6 months runway
+- Month 1: R&D cuts (-40% = $8.3M saved) + Exec comp cuts (-30% = $0.9M saved)
+- Result: Capital $50M → $59M, **turned profitable** (negative → positive cash flow)
+- Org recovered naturally, no layoffs/asset sales needed
+- **Early intervention works**
+
+**Research Basis:**
+- 2008 financial crisis: Widespread layoffs, R&D cuts before asset sales
+- Tech layoffs 2022-2023: Meta (11K), Google (12K), Amazon (27K)
+- Revenue per employee: $500K/year (Google/Meta benchmark)
+- Corporate restructuring playbook: Less drastic measures first, then layoffs, then assets
+- IBM sold server business ($2.3B, 2014), GE divestitures (2020)
+
+**Implementation:** `organizationManagement.ts:809-1200+` (`handleFinancialDistress()`, `calculateTotalExpenses()`, `startModelTraining()`)
+
 ### Bankruptcy
 
 Private organizations can go bankrupt if `capital < 0`:
-- Assets sold or seized
-- Data centers transferred
-- AI models orphaned or acquired
+
+**Data Center Asset Transfer (Oct 30, 2025 - v2):**
+
+Data centers are critical infrastructure following realistic asset liquidation:
+
+1. **Government First Right of Refusal** - Strategic infrastructure:
+   - Large facilities (>1000 PF) or restricted access prioritized
+   - Government pays 30% to creditors if capital available
+   - Emergency nationalization if government cannot afford
+
+2. **Private Sector Acquisition** - Market purchases:
+   - Solvent organizations buy at 80% value (bankruptcy discount)
+   - Highest-capital buyers prioritized (most likely to maintain ops)
+   - Creditors recover value from sales
+
+3. **Shutdown as Last Resort** - No viable buyers:
+   - Only when no government AND no solvent private buyers exist
+   - Capacity permanently lost
+
+**Other Assets:**
+- AI models orphaned or acquired by functioning organizations
+
+**Result:** Infrastructure preserved where possible, maintains population coherence (functioning orgs can operate transferred data centers).
+
+**Population Coherence (Oct 30, 2025 - v1):**
+
+Bankruptcy risk now scales with population mortality:
+
+```typescript
+// Normal mortality (< 80%): Standard resilience modifiers
+if (mortality < 0.80) {
+  if (org.remoteWorkCapable) adjustedRisk *= 0.50;  // 50% reduction
+  if (org.essentialDesignation) adjustedRisk *= 0.20;  // 80% reduction
+  if (org.distributedDataCenters) adjustedRisk *= 0.60;  // 40% reduction
+}
+
+// Extreme mortality (> 80%): Resilience barely helps
+else {
+  baselineRisk = Math.max(0.7, baseRisk);  // Min 70% bankruptcy risk
+  if (org.remoteWorkCapable) adjustedRisk *= 0.95;  // Only 5% reduction
+  if (org.essentialDesignation) adjustedRisk *= 0.90;  // Only 10% reduction
+
+  // Floor: 90%+ mortality → minimum 50% bankruptcy risk
+  if (mortality > 0.90) {
+    adjustedRisk = Math.max(0.50, adjustedRisk);
+  }
+}
+```
+
+**Research Basis:** No organization can survive 90%+ population loss regardless of resilience features. Remote work doesn't help if there's no workforce left alive.
+
+**Files:**
+- `src/simulation/organizations.ts:487-555` (Bankruptcy risk calculation)
+- `src/simulation/organizationManagement.ts:999-1095` (Asset transfer logic)
 
 **Implemented:** `organizationManagement.ts:handleBankruptcy()`
 
@@ -247,8 +371,9 @@ Private organizations can go bankrupt if `capital < 0`:
 | Model Training | ✅ | 3-12 month projects with capability floor |
 | Compute Allocation | ✅ | All 4 strategies implemented |
 | Revenue System | ⚠️ | Working but needs balancing |
-| Expense System | ⚠️ | Working but needs balancing |
-| Bankruptcy | ✅ | Implemented, rarely triggers |
+| Expense System | ✅ | Cost-cutting multipliers modeled (Oct 30, 2025) |
+| Financial Distress | ✅ | Complete 6-measure turnaround playbook (Oct 30, 2025) |
+| Bankruptcy | ✅ | Implemented with asset transfer |
 | Strategic AI | 📋 | Decisions are rule-based, not optimized |
 
 ## Key Functions
@@ -263,6 +388,8 @@ Private organizations can go bankrupt if `capital < 0`:
 | `allocateComputeWithinOrganization()` | organizations.ts:100 | Distribute compute |
 | `updateProjects()` | organizationManagement.ts:450 | Progress tracking |
 | `calculateOrganizationRevenue()` | organizations.ts:200 | Revenue calculation |
+| `handleFinancialDistress()` | organizationManagement.ts:829 | Proactive asset divestment |
+| `handleBankruptcy()` | organizationManagement.ts:999 | Asset transfer on failure |
 
 ## Diagrams
 
@@ -272,12 +399,18 @@ Private organizations can go bankrupt if `capital < 0`:
 Monthly Organization Turn:
   1. Update projects (construction, training)
   2. Collect revenue from deployed models
-  3. Pay expenses (data centers, salaries)
+  3. Pay expenses (data centers, salaries) [adjusted by workforce/R&D multipliers]
   4. Should build data center? → Yes → Start project
-  5. Should train new model? → Yes → Start project
+  5. Should train new model? → Yes → Start project [training time +5-15% if layoffs]
   6. Allocate compute to existing models
   7. Update strategy based on market
-  8. Check for bankruptcy (private only)
+  8. Handle financial distress (if 2+ triggers):
+     → Month 1: R&D cuts, exec comp cuts
+     → Month 2: Project cancellations
+     → Month 3: Layoffs (10-15%)
+     → Month 4: Asset sales (data centers)
+     → Month 5+: Deeper layoffs (15-20%)
+  9. Check for bankruptcy (private only)
 ```
 
 ### Compute Allocation Strategies
@@ -323,3 +456,9 @@ EFFICIENCY:
 - **v1.0** (Oct 2025): Initial implementation (commit eccf0b5)
 - **v1.1** (Oct 2025): Revenue model redesign (commit 9765cc8)
 - **v1.2** (Oct 2025): Fixed project completion bug (commit 361abfa)
+- **v1.3** (Oct 30, 2025): Extreme mortality bankruptcy modifiers (commit baaa33e)
+- **v1.4** (Oct 30, 2025): Complete 4-phase corporate restructuring (commit 94fad53)
+  - Phase 1 (bbc7451): Bankruptcy cascade (data centers shut down)
+  - Phase 2 (bb20927): Asset transfer mechanics (government first right of refusal)
+  - Phase 3 (a0f4785): Proactive divestment (sell assets before bankruptcy)
+  - Phase 4 (94fad53): Progressive cost-cutting (R&D cuts, exec comp cuts, layoffs, project cancellations)
