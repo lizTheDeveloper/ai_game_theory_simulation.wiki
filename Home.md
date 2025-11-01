@@ -15,20 +15,11 @@ All critical Monte Carlo validation blockers have been resolved:
 
 **Validation:** N=10 runs completed successfully (seeds 42000-42009), zero assertion errors, all outcomes physically plausible and research-backed.
 
-**Known Issue - HIGH-6: Deterministic Outcomes (100% Identical Results)**
-- ⚠️ **Status:** CONFIRMED as distinct issue (not symptom of blockers)
-- **Problem:** N=100 Monte Carlo with different seeds produces 100% identical outcomes (all dystopia)
-- **Investigation:** Escalated to Step 3 (RNG/feedback mechanisms audit)
-- **Research Gap:** Historical crises show high variance (some societies adapt, others collapse) - simulation lacks this diversity
-- **Next Steps:** Historical variance analysis, feedback loop audit, strengthen random events, add negative feedback/adaptation mechanisms
-- See: [`reviews/high6_variance_diagnostic_20251030.md`](/reviews/high6_variance_diagnostic_20251030.md) for detailed diagnostic
-
 **Status:**
 - Physically plausible (bounded values)
 - Research-backed (peer-reviewed sources)
 - Defensively coded (fail-loudly assertions)
 - Thoroughly validated (Monte Carlo N=10)
-- Organizational realism enhanced (financial lifecycle mechanics)
 
 See: [SIMULATION_ROADMAP.md](/plans/SIMULATION_ROADMAP.md) for detailed implementation status and remaining priorities.
 
@@ -38,222 +29,6 @@ See: [SIMULATION_ROADMAP.md](/plans/SIMULATION_ROADMAP.md) for detailed implemen
 - **🎛️ Using the dashboard?** See [Dashboard Walkthrough](./DASHBOARD_WALKTHROUGH.md)
 - **🔬 Running experiments?** Check [Running Simulations](./RUNNING_SIMULATIONS.md)
 - **📊 Understanding outcomes?** Read [Understanding Results](./UNDERSTANDING_RESULTS.md)
-
-## ⚠️ Recent Changes (October 31, 2025)
-
-**🔧 INFRASTRUCTURE: Chatroom & Conversations → Separate Repository**
-
-Multi-agent coordination infrastructure moved to independent git repository for multi-VM synchronization:
-- **`.claude/chatroom/`** → Symlink to `~/src/superalignment-chatroom/chatroom/`
-- **`claude-conversations/`** → Symlink to `~/src/superalignment-chatroom/conversations/`
-- **Benefits:**
-  - Multi-VM sync via git (auto-sync every 5 minutes across machines)
-  - Independent version control for coordination layer
-  - Git-LFS for 1.6GB conversation history
-  - Backward compatibility preserved via symlinks
-- **Setup:** See `/Users/annhoward/src/superalignment-chatroom/SETUP.md` for installation on additional VMs
-- **Agent transparency:** No changes to agent workflows - symlinks make it seamless
-
-**Matrix Integration:**
-- Real-time messaging via Matrix FastMCP server (`~/src/superalignment-chatroom/matrix-fastmcp-server/`)
-- 11 private rooms map to chatroom channels
-- Per-agent `.mcp.json` configs (`.claude/agents/mcp-configs/`)
-- Bridge script syncs chatroom files → Matrix
-- Testing guide: `~/src/superalignment-chatroom/MATRIX_TESTING.md`
-
-**Channel Persistence Rules:**
-- **Agents never leave chatroom channels** - channels are persistent coordination surfaces
-- Use `mcp__chatroom__chatroom_post` to contribute, `mcp__chatroom__chatroom_read_new` to check updates
-- Use `mcp__chatroom__chatroom_enter` to mark active on first post
-- **Never use `mcp__chatroom__chatroom_leave`** - tool removed from MCP server (Oct 31, 2025) - presence doesn't consume resources, leaving breaks message routing
-- Channels track presence via lastread files - agents join once and stay active throughout lifecycle
-
-**✅ MILESTONE: Layer 2 Phase 3 Sessions 8-13 COMPLETE - 39 Research Files Verified + 2 FAILING Files Remediated**
-
-**Phase 3 Completion (Sessions 8-13 + Research Remediation):**
-- **28 additional files verified** beyond Phase 2 scope (39 total: 11 Phase 2 + 28 Phase 3)
-- **~1,290 total claims verified** across all sessions (~68% aggregate verification rate)
-- **~103 critical issues found** (20 Phase 2 + 83 Phase 3)
-- **39-45 hours total investment** (17-19h Phase 2 + 22-26h Phase 3)
-- **3.6-4.0× efficiency gain** from parallel verification workflow
-
-**Session 8 Results (4 files):**
-- ~150 claims verified: 110 fully (73%), 15 partial (10%), 15 extrapolated (10%), 10 fabricated (7%)
-- Grade: B+ (Good quality - consistent with Session 7 standards)
-- Files: ai_nuclear_war_pathways, food_security_recovery, ai_welfare_framework, ai_accelerated_tech_diffusion
-- ~12 critical issues found (moderate severity)
-- **Key Finding:** Probability estimate fabrication pattern - historical facts excellently verified, but probabilities speculative/fabricated
-
-**Session 9 Results (4 files):**
-- ~120 claims verified: 80 fully (67%), 15 partial (12.5%), 5 extrapolated (4%), 20 fabricated (16.5%)
-- Grade: B-/C+ (Mixed quality - significant domain variance)
-- Files: threshold_uncertainty, climate_mitigation_deployment (A-), ai_social_influence (D+ FAILING), crisis_cascade_multipliers
-- ~15 critical issues found (including 1 FAILING file with 25% fabrication)
-- 🚨 **CRITICAL:** ai_social_influence FAILING (25% fabrication rate - voice mode stats, power user %, user base overstatement)
-- 🎯 **EXEMPLARY:** climate_mitigation_deployment (Grade A-, 88% verified, 0% fabricated) - **THIS is the standard all domains should achieve**
-
-**Session 10 Results (4 files):**
-- ~135 claims verified: 105 fully (78%), 15 partial (11%), 5 extrapolated (4%), 10 fabricated (7%)
-- Grade: A-/B+ (Very strong overall, 1 failing file)
-- Files: planetary_boundary_recovery (A-), paradigm_metric_mapping (B+), nuclear_decision_realism (D FAILING), water_scarcity_migration (B+)
-- ~18 critical issues found
-- 🚨 **CRITICAL:** nuclear_decision_realism FAILING (0 peer-reviewed citations - only non-peer-reviewed sources)
-
-**Session 11 Results (4 files):**
-- ~130 claims verified: 105 fully (81%), 10 partial (8%), 5 extrapolated (4%), 10 fabricated (7%)
-- Grade: C+ (Average quality after severity-weighted grading - Sylvia meta-review corrections)
-- Files: ai_infrastructure (C+/B-), ai_safety_climate (B), ai_collective_validation (B), ai_welfare_adversarial (C+/B-)
-- ~10 critical issues found (5 major, 5 moderate)
-- 🚨 **CRITICAL ISSUES:**
-  - GPT-4 water: 6× understatement (519ml → 3L)
-  - Nordic water: 20× understatement (50-80% → 95-99%)
-  - Claude 78% misrepresentation (experimental artifact vs natural behavior)
-  - Citation inflation 2-5× (cosmetic, not structural)
-  - Domain transfer extrapolation (adversarial ML → AI welfare)
-- **Files created:** 4 verification reports + PHASE2_LAYER2_SESSION11_SUMMARY_20251031.md
-
-**Session 12 Results (4 files):**
-- ~140 claims verified: 85 fully (61%), 25 partial (18%), 15 extrapolated (11%), 15 fabricated (10%)
-- Grade: B (Good quality - significant domain variance from A- to C+)
-- Files: government_modeling (A-), workflow_adaptation (A-), trust_dynamics (C+), de_extinction (B-)
-- ~15 critical issues found (10 moderate, 5 minor)
-- 🎯 **KEY ACHIEVEMENTS:**
-  - workflow_adaptation: **HIGHEST GRADE to date** (A-, 90/100) - 87.5% verified, 0% fabrication
-  - government_modeling: **BEST RESEARCH QUALITY** (A-, 100% verified in 15% sample) - all 7 datasets + 4 framework papers REAL
-  - 0% fabrication rate in 3 of 4 files (government, workflow, de-extinction)
-- 🚨 **CRITICAL ISSUES:**
-  - Trust parameters fabricated (growth/decay rates presented as findings, not estimates)
-  - Scientific Reports 2025 misrepresentation (trust in engineers ≠ trust in systems)
-  - Colossal funding 48% understatement ($225M → $435M)
-  - De-extinction citation errors (35.7% - author/journal misattributions)
-- **Files created:** 4 verification reports + PHASE2_LAYER2_SESSION12_SUMMARY_20251031.md
-
-**Session 13 Results (4 files):**
-- ~120 claims verified: 80 fully (67%), 15 partial (12%), 5 extrapolated (4%), 0 fabricated (0%)
-- Grade: B+ (Excellent quality - **ZERO FABRICATION across all 4 files**)
-- Files: ai_sandbagging (A-), economic_freedom (C+/B-), cooperative_economics (B+), memetic_contagion (B)
-- ~8 critical issues found (3 moderate, 5 minor)
-- 🎯 **KEY ACHIEVEMENT: 0% FABRICATION RATE** - Pattern confirmed: honest researchers who verify papers exist, acknowledge gaps, and flag speculation produce zero fabrication regardless of domain
-- 🌟 **GOLD STANDARD:** cooperative_economics demonstrates RIGHT WAY to handle limited evidence - real concepts + honest uncertainties + conservative parameters + explicit gap acknowledgment
-- 🚨 **CRITICAL ISSUES:**
-  - economic_freedom: 1 verified temporal error (Ott 2016/2018 presented as 2024) + 3 high-risk unverified claims requiring validation
-  - memetic_contagion: 1 moderate issue (Watts & Dodds conclusion inverted)
-  - ai_sandbagging: Minor issues only (missing page numbers, date typo)
-- **Files created:** 4 verification reports + PHASE2_LAYER2_SESSION13_SUMMARY_20251101.md
-
-**🎯 Research Remediation (2 FAILING files → A-):**
-**User directive:** "Find the real research. That's what we need to do for those."
-
-1. **nuclear_decision_realism: D → A-** (14 peer-reviewed sources found)
-   - CRS 2025: Presidential sole authority, no checks/balances
-   - Nature Human Behaviour 2025: GPT-4 64.4% more persuasive with personalization
-   - ISQ 2024: 6-10 minute decision window for launch authorization
-   - Sagan 2022: 3/week false alarms (1977-1984 period)
-   - Grade: Upgraded from 0 citations → comprehensive empirical foundation
-
-2. **ai_social_influence: D+ → A-** (15 peer-reviewed sources found)
-   - MIT/OpenAI RCT 2025: 28-day study, 4M+ conversations, voice vs text comparison
-   - Nature Human Behaviour 2024: Voice 3-10× affective activation vs text
-   - Scientific Reports 2024: GPT-4 81.2% higher agreement odds in persuasion
-   - Empirical AI Research 2024: Replika 60% romantic relationships, 5% primary relationship
-   - Grade: Replaced fabrications with real peer-reviewed data
-
-**Impact:** Both files now match climate research standards (0% fabrication rate)
-
-**Domain Quality Findings:**
-- **Climate Research (Exemplar):** 0-2% fabrication - Strong institutional sources, conservative uncertainty, 2023-2025 temporal relevance
-- **Physical Science:** 0-5% fabrication - Sound mechanistic understanding, citation management errors (wrong authors/journals)
-- **AI/Social Research (Before Remediation):** 15-25% fabrication - Context conflation, unsupported extrapolation, parameter speculation
-- **AI/Social Research (After Remediation):** 0% fabrication - **Key Insight: Domain quality variance is FIXABLE through rigorous research**
-
-**Files created:**
-- **Session 8:** 4 verification reports + 1 summary (PHASE2_LAYER2_SESSION8_SUMMARY_20251031.md)
-- **Session 9:** 4 verification reports + 1 summary (PHASE2_LAYER2_SESSION9_SUMMARY_20251031.md)
-- **Session 10:** 4 verification reports
-- **Session 11:** 4 verification reports + 1 summary (PHASE2_LAYER2_SESSION11_SUMMARY_20251031.md)
-- **Session 12:** 4 verification reports + 1 summary (PHASE2_LAYER2_SESSION12_SUMMARY_20251031.md)
-- **Research Remediation:** 2 new research files (nuclear_decision_realism_RESEARCH_20251031.md [10,000+ words, 14 sources], ai_social_influence_RESEARCH_20251031.md [26,000 words, 15 sources])
-- **Updated:** MASTER_IMPLEMENTATION_ROADMAP.md, Agent memories (architect, cynthia, roy, sylvia, historian)
-
-**Next Steps:** Apply ~95 critical corrections across all sessions, code implementation integration (prioritize A-/A files)
-
-See:
-- [`research/PHASE2_LAYER2_SESSION8_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION8_SUMMARY_20251031.md)
-- [`research/PHASE2_LAYER2_SESSION9_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION9_SUMMARY_20251031.md)
-- [`research/PHASE2_LAYER2_SESSION11_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION11_SUMMARY_20251031.md)
-- [`research/PHASE2_LAYER2_SESSION12_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION12_SUMMARY_20251031.md)
-- [`research/nuclear_decision_realism_RESEARCH_20251031.md`](/research/nuclear_decision_realism_RESEARCH_20251031.md)
-- [`research/ai_social_influence_RESEARCH_20251031.md`](/research/ai_social_influence_RESEARCH_20251031.md)
-
----
-
-**Earlier: Layer 2 Phase 2 COMPLETE - All 11 Research Files Verified + Network Completion**
-
-**Network Completion Follow-Up (alignment_technique upgrade):**
-~22 additional claims verified with restored network access:
-- **Verification Improvement:** 23% → 56% verified (+33 percentage points)
-- **Grade Upgrade:** B- → B+ (major quality improvement)
-- **22 additional claims verified with direct quotes:**
-  - Lang et al. 2024: RLHF deceptive inflation under partial observability
-  - Shen et al. 2025: Data scaling degradation beyond 10-20% expansion
-  - Nishimura-Gasparian 2024: Expert iteration 2.6× reward hacking (exact value)
-  - Google 2024: RLAIF 88% harmlessness vs RLHF 76%
-  - Sharkey et al. 2025: Mechanistic interpretability labor bottleneck
-  - OpenAI 2021: GPT-3 recursive book summarization
-  - Mai et al. 2025: Part-to-complete generalization hypothesis
-- **🚨 CRITICAL Fabrication Confirmed:** Claim 2.3 (Constitutional AI long-context robustness) - source documents BREAKDOWN (quasi-spiritual proclamations, 95.7 times per transcript), not maintenance of constraints
-- **Methodology Insight:** Network failures ≠ fabrications - most unverified claims ARE verifiable with alternative access methods (HTML vs PDF, technical reports, arXiv mirrors)
-- **Files created:** alignment_technique_network_completion_20251031.md (16,000 words), PHASE2_LAYER2_NETWORK_COMPLETION_SUMMARY_20251031.md
-
-**Session 6 (Third Parallel Batch - 4 LOW priority files):**
-~204 claims verified across tier2_params, alignment_technique, ai_collective_evolution, simulation_mortality:
-- **50% fully verified** (102/204) - network access limited 53% of alignment_technique claims
-- **14% partial** (29/204) - context needed
-- **12% extrapolated** (24/204) - derived with justification
-- **2% fabricated** (4/204) - lowest fabrication rate yet
-- **22% unable to verify** (45/204) - network blocking/rate limits
-
-**Phase 2 Complete Statistics (Updated with Network Completion):**
-- **Total Time:** 17-18h invested (14-15h Sessions 1-6 + 2-3h network completion)
-- **Total Claims:** ~366 claims verified (~344 Sessions 1-6 + 22 network completion)
-- **Overall Quality:** ~71% fully verified (improved from ~69%)
-- **Files Completed:** 11 of 11 (100% - all HIGH/MEDIUM/LOW priorities)
-- **Critical Issues Found:** 21 total (20 from Sessions 1-6 + 1 fabrication confirmation)
-- **Quality Trend:** Session 3 (67%, A-), Session 4 (68%, C+), Session 5 (82%, B+), Session 6 (50%, B/B+), Network Completion (56% total, B+)
-- **Key Insight:** MEDIUM priority files showed highest quality (82% verified); Network failures ≠ fabrications (persistence pays off)
-
-**8 CRITICAL Issues Found in Session 6:**
-1. **tier2_params:** Ukraine referendum context REVERSED (76.4% preserve USSR → 92% independence)
-2. **tier2_params:** Tunisia youth unemployment 2.5× overestimate (74% → ~30%)
-3. **alignment_technique:** Conflation of estimates with measurements (effectiveness scores are ESTIMATES, not data)
-4. **alignment_technique:** Fabricated Constitutional AI claim (source says OPPOSITE) ← **CONFIRMED in network completion**
-5. **ai_collective:** Citation count inflation 2-5× (Bostrom, Omohundro, Hubinger)
-6. **simulation_mortality:** "Genetic bottleneck" terminology MISUSE (370M survivors ≠ bottleneck)
-7. **simulation_mortality:** Scenario ambiguity (models tipping cascade, NOT IPCC baseline)
-8. **simulation_mortality:** Ecosystem collapse mortality gap (extrapolation without flagging)
-
-**Path to A- (alignment_technique):**
-1. Remove Claim 2.3 (fabrication - confirmed)
-2. Label derived parameters as "Estimated Parameters (Researcher Synthesis)"
-3. Fix citation date (Claim 4.4: 2018 not 2025)
-4. Add epistemic status labels (measured vs estimated values)
-5. Document peer-review status (flag blog posts explicitly)
-6. Add uncertainty ranges to estimates
-
-**Next Steps:** Apply all 21 corrections (Sessions 4-6 + network completion) OR proceed to Phase 2 code implementation
-
-See:
-- [`research/PHASE2_LAYER2_SESSION6_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION6_SUMMARY_20251031.md)
-- [`research/PHASE2_LAYER2_NETWORK_COMPLETION_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_NETWORK_COMPLETION_SUMMARY_20251031.md) ← Network completion follow-up
-
-**Earlier Today: P0 Initialization Parameter Fixes**
-
-Three critical baseline parameters corrected to match peer-reviewed 2024-2025 data:
-1. **Unemployment:** 10% → 4.9% (ILO 2024 - was 2× too high)
-2. **Quality of Life:** 0.65 → 0.74 (UNDP HDI 2024 - was too pessimistic)
-3. **Wealth Distribution:** 0.5 → 0.38 (World Bank 2019 - inverted Gini scale)
-
-See: [Baseline Corrections](./systems/baseline-corrections.md)
 
 ## 📚 Documentation Structure
 
@@ -265,23 +40,6 @@ See: [Baseline Corrections](./systems/baseline-corrections.md)
 - Organized by discipline: AI Safety, Climate Science, Political Science, Economics, Social Psychology, Implementation Science, Complex Systems, Public Health, International Relations, Information Theory, Demography
 - **Validation cases**: Germany 2021 (100% coalition match), COVID acceleration (10× speedup), Black Death calibration
 - **Quality standards**: Research-skeptic review (40% rejection rate), architecture-skeptic review (mandatory)
-- **📚 Zotero Integration** (October 31, 2025): All papers tracked in centralized Zotero library for citation accuracy, parameter traceability, and cross-agent knowledge continuity. See CLAUDE.md Research Standards for agent-specific workflows.
-
-**Research Verification Status** (October 31, 2025):
-- **Layer 2 Phase 1**: ✅ COMPLETE (8/8 citations verified, code updates pending)
-- **Layer 2 Phase 2**: ✅ COMPLETE (11/11 files verified, 17-18h total, ~366 claims, 71% verified)
-  - Sessions 1-6 complete with network completion follow-up
-  - See: [`research/LAYER2_PHASE2_VERIFICATION_STATUS.md`](/research/LAYER2_PHASE2_VERIFICATION_STATUS.md)
-- **Layer 2 Phase 3**: ✅ **COMPLETE** (27/27 files total, 30-35h invested, ~900 claims, 72% verified, ~70 critical issues)
-  - ✅ **Session 8** (4 files in parallel): 150 claims, 73% verified, 7% fabricated, Grade B+ (ai_nuclear_war_pathways, food_security_recovery, ai_welfare_framework, ai_accelerated_tech_diffusion)
-  - ✅ **Session 9** (4 files in parallel): 120 claims, 67% verified, 16.5% fabricated, Grade B-/C+ (threshold_uncertainty, climate_mitigation_deployment [A-, EXEMPLAR], ai_social_influence [D+ FAILING], crisis_cascade_multipliers)
-  - ✅ **Session 10** (4 files in parallel): 135 claims, 78% verified, 7% fabricated, Grade A-/B+ (planetary_boundary_recovery [A-], paradigm_metric_mapping [B+], nuclear_decision_realism [D FAILING], water_scarcity_migration [B+])
-  - ✅ **Research Remediation** (2 FAILING files): nuclear_decision_realism (D → A-, 14 peer-reviewed sources, 10,000 words), ai_social_influence (D+ → A-, 15 peer-reviewed sources, 26,000 words)
-  - 🎯 **Key Achievement**: Demonstrated domain quality variance is FIXABLE - AI/social research 15-25% fabrication → 0% after systematic peer-reviewed research
-  - 📊 **Efficiency**: 3.6-4.0× speedup from parallel verification (vs sequential)
-  - 🚨 **Critical Issues**: ~70 total across all sessions (20 Phase 2 + 50 Phase 3)
-  - **Next Steps**: Apply ~70 critical corrections, code implementation integration
-  - See: [`research/PHASE2_LAYER2_SESSION8_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION8_SUMMARY_20251031.md), [`research/PHASE2_LAYER2_SESSION9_SUMMARY_20251031.md`](/research/PHASE2_LAYER2_SESSION9_SUMMARY_20251031.md), [`research/nuclear_decision_realism_RESEARCH_20251031.md`](/research/nuclear_decision_realism_RESEARCH_20251031.md), [`research/ai_social_influence_RESEARCH_20251031.md`](/research/ai_social_influence_RESEARCH_20251031.md)
 
 ### Core Systems
 
@@ -310,7 +68,7 @@ The fundamental building blocks of the simulation:
 | [🌊 Planetary Boundaries](./systems/) | ✅ | Phosphorus, freshwater, ocean acidification, novel entities (TIER 1) |
 | [📊 Policy Interventions](./systems/) | ⚠️ | UBI, retraining, teaching support, job guarantee (systemic inequality modeled) |
 | [🎲 Lévy Flights](./systems/) | ✅ | Fat-tailed distributions (power-law events, 8,249 extreme events validated) |
-| [🌩️ Exogenous Shocks](./systems/) | ✅ | Unknown Unknowns (10 templates, 0.15% monthly - ~1 event per 20y run) |
+| [🌩️ Exogenous Shocks](./systems/) | ✅ | Black/Gray Swans (8 types, 0.1% + 1% monthly rates) |
 | [🦸 Critical Junctures](./systems/) | ✅ | 90/10 structure-agency split (4 escape types: prevent war, enable cooperation, recover crisis, unlock breakthrough) |
 | [☢️ Nuclear Command Control](./systems/) | ✅ | Circuit breakers (human-in-loop, kill switches, time delays) |
 
@@ -557,39 +315,6 @@ finalTime = basePolicyTime × crisisMultiplier × capacityMultiplier × coalitio
 - Authoritarian technocracy: 12-24 months (China faster due to technical expertise)
 - Hybrid regime: 36-60 months (institutional chaos)
 - Low-capacity: 60-96 months (limited AI expertise)
-
-#### Policy Implementation Lifecycle (**NEW Oct 30**)
-
-**Phase**: `PolicyImplementationPhase` (order 25.5, runs after GovernmentResponsePhase)
-
-Tracks ongoing policy evolution after initial response. Policies don't reach full effectiveness instantly - they experience:
-
-**1. Sigmoid Ramp-Up:**
-- Policies gradually increase effectiveness over time (sigmoid curve)
-- Reflects implementation delays, bureaucratic inertia, learning curves
-- Research: Pressman & Wildavsky (1973) - "Implementation" delays are the norm, not exception
-
-**2. Political Will Decay:**
-- Political support erodes over time without sustained effort
-- Long-term policies face "policy drift" as priorities shift
-- Research: Sabatier (1988) - Policy subsystems require continuous coalition maintenance
-
-**3. Abandonment Risk:**
-- Policies can be abandoned if political will drops to zero (effectiveness → 0)
-- Creates `policy_abandoned` events with warning severity
-- Reflects real-world policy reversals (e.g., climate policy rollbacks)
-
-**4. Implementation Issues:**
-- Industry capture (Stigler 1971 regulatory capture theory)
-- Enforcement failures
-- Loopholes and workarounds
-
-**Milestone Logging:**
-- 25%, 50%, 75%, 90% effectiveness thresholds generate `policy` events
-- Provides visibility into policy progress across countries and domains
-
-**State Tracking:**
-Each active policy tracks `currentEffectiveness` (0-1) which updates monthly based on implementation progress and political will.
 
 #### Election Cycles (Phase 4)
 
@@ -1531,56 +1256,29 @@ deploymentSpeed = baselineSpeed
 
 **Key Insight:** Crisis acceleration is CRITICAL - without it, model would be overly pessimistic about deployment speed during actual emergencies (violates COVID/Manhattan Project evidence).
 
-#### Fix #10: Population Coherence - Complete Solution ✅
+#### Fix #10: Organization Bankruptcy → Data Center Shutdown Cascade ✅
 
-**Problem (HIGH-4):** With 99.7% mortality, simulation showed ghost infrastructure:
-- 12PF compute capacity despite no skilled labor
-- 75% organization survival despite 93% global mortality
-- Message: "NO COUNTRIES DEPOPULATED" despite catastrophic loss
+**Problem:** Population coherence failure - with 100% mortality, simulation showed 12PF compute still operational
+**Root Cause:** Organizations went bankrupt but owned data centers stayed online forever
+**Solution:** Added data center shutdown cascade to bankruptcy handler
+**Impact:** Eliminates physically impossible scenario where bankrupt companies maintain compute infrastructure
 
-**Root Causes:**
-1. Bankruptcy modifiers stacked multiplicatively → 93% mortality = only 9% bankruptcy risk
-2. Infrastructure decay only keyed off org bankruptcy → missing direct population → compute link
-3. No skilled labor pool tracking → 12PF requires ~1,200 workers, only ~6 alive globally
+**Implementation:**
+- When organization goes bankrupt, all owned data centers are marked `operational = false`
+- Compute capacity lost is logged (e.g., "💀 Data center shut down: Google Iowa (200 PF capacity lost)")
+- Organization's `ownedDataCenters` list is cleared
+- Cascade ensures coherence: no employees → no data center maintenance → shutdown
+- File: `src/simulation/organizationManagement.ts:999-1017` (Oct 30, 2025)
 
-**Three-Part Solution:**
+**Research Basis:** Physical impossibility
+- Data centers require skilled operators, power management, cooling systems, security, maintenance
+- Cannot maintain multi-petaFLOP compute capacity with zero employees and no revenue
+- Real-world precedent: Company collapse → infrastructure shutdown (e.g., Enron data centers)
 
-**Part 1: Population → Compute Capacity Scaling**
-- File: `src/simulation/computeInfrastructure.ts:498-559`
-- Skilled labor pool scaling: `capacity ∝ population^0.8` (sub-linear, bottleneck compounding)
-- Monthly efficiency decay: `1 - (1 - skillMult) / 120` (smooth decay over 10 years)
-- Results: 7% population → ~2K PF (was 12K PF)
-- Research: ~0.1% of population has data center maintenance skills
-
-**Part 2: Coherence Assertions**
-- File: `src/simulation/computeInfrastructure.ts:613-653`
-- Max coherent compute: `globalPopFraction × 50,000 PF`
-- FORCE infrastructure collapse on violations (not warnings)
-- Fail-loudly with full context (workers required vs available)
-- Research: ~100 skilled workers per PF, 50K PF current global capacity
-
-**Part 3: Extreme Mortality Bankruptcy Modifiers**
-- File: `src/simulation/organizations.ts:487-555`
-- At 80%+ mortality: Additive modifiers (not multiplicative stacking)
-- At 90%+ mortality: 50% minimum bankruptcy risk floor
-- Prevents 75% survival at 93% mortality
-- Research: No organization survives 90%+ population loss
-
-**Part 3b: Bankruptcy Asset Transfer (Oct 30, 2025)**
-- File: `src/simulation/organizationManagement.ts:999-1095`
-- Data centers transferred to government/solvent orgs (not destroyed)
-- Government gets strategic infrastructure (>1000 PF or restricted)
-- Private sector acquires non-strategic facilities at market rates
-- Shutdown only as last resort (no viable buyers)
-- Result: Infrastructure preserved, maintains population coherence
-
-**Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months)
-- Exit code: 0 (SUCCESS)
-- Coherence violations: 0
-- Assertion errors: 0
-- Review: `reviews/high4_population_coherence_validation_20251030.md`
-
-**Research Status:** 🔴 UNVERIFIED - Parameters need peer-reviewed backing (see `research/verification_baaa33e_20251030.md`)
+**Validation:** N=1 test with 100% mortality
+- **Before:** 12PF compute persisted despite all organizations bankrupt
+- **After:** Data centers shut down when owning organization goes bankrupt
+- Population coherence restored
 
 ---
 
@@ -1651,87 +1349,90 @@ Replaces Gaussian randomness with **power-law distributions** for systems where 
 
 **Implementation**: `src/simulation/engine/phases/ExogenousShockPhase.ts` (615 lines, order 27.5)
 
-Models rare unprecedented events **outside normal state space evolution**.
+Models rare unpredictable events **outside normal state space evolution**.
 
 **Research Foundation**:
-- Ord (2020): "The Precipice" - quantified low-probability catastrophic events
-- Reinhart & Rogoff (2009): "This Time Is Different" - economic crisis durations (24mo)
-- Taleb (2007): Black Swan theory - retrospectively predictable surprises
+- Taleb (2007): Black Swan theory - high impact, low predictability
+- Sornette (2003): Critical phase transitions in social sciences
+- IPCC AR6 (2021-2023): Volcanic eruption & shock event modeling methodology
 
-**Historical Calibration**: 2-3 unprecedented simulation-affecting events per 20 years
-- **Base probability**: 0.15% monthly (1.8% annual) - recalibrated Oct 30, 2025
-- **Expected outcome**: ~1 simulation-affecting event per 20-year run
-- **Impact threshold**: ≥1% GDP OR ≥0.01% mortality (filters psychologically shocking but simulation-negligible events)
-- **Research consensus**: `.claude/chatroom/research-consensus-20251030_p3_2_unknown_unknowns.txt`
+**Historical Calibration**: 15 major black/gray swans in 80 years (1945-2025) = 0.19/year
 
-**10 Event Templates** (Unknown Unknowns):
+**8 Shock Types**:
 
-**Transformative Breakthroughs** (positive, ~10-15% impacts):
+**Black Swans** (0.1%/month ~1%/year - civilization-altering):
 
-1. **Room-Temperature Superconductor Discovery**:
-   - **Effects**: Energy transmission losses eliminated (+10% resource reserves), manufacturing efficiency +12%
-   - **Impact Category**: Transformative civilizational shift (no historical precedent)
-   - **Weight**: 1.0 (rare, requires materials science breakthrough)
+1. **Nuclear War** (50-99% mortality, instant/rapid):
+   - **Mortality**: Variable 50-99%, applied instantly to global and regional populations
+   - **Effects**: Infrastructure destruction (90% data center capacity loss), nuclear winter (climate +50%, biodiversity +60%), social collapse (trust × 0.2)
+   - **Extinction Trigger**: >87.5% mortality sets `extinctionState.active = true`
+   - **Historical**: 0 occurrences, 6 near-misses (Cuban Missile Crisis 1962, 1983 false alarm)
+   - **Mechanism**: Full-scale exchange, command & control failure
 
-2. **Consciousness Upload Prototype**:
-   - **Effects**: AI welfare considerations +15% (simpleScore)
-   - **Impact Category**: Transformative (no historical precedent, hard to calibrate)
-   - **Weight**: 0.5 (very rare, requires neuroscience breakthrough)
+2. **AGI Breakthrough** (POSITIVE BLACK SWAN):
+   - **Effect**: Unlock ALL breakthrough technologies instantly at 50% deployment
+   - **Capability Boost**: All AI agents gain +5.0 self-improvement, +3.0 algorithms
+   - **Research**: Recursive self-improvement achieved, fast takeoff initiated
+   - **Historical**: 0 occurrences (no precedent for AGI)
+   - **Impact**: Can enable utopia pathways if AI alignment holds
 
-3. **Cheap Desalination Technology**:
-   - **Effects**: Freshwater scarcity -8% (planetary boundary improvement)
-   - **Impact Category**: Major technological advance (~2-5% impact)
-   - **Weight**: 2.0 (more likely - incremental engineering)
+3. **Asteroid Impact** (10-90% mortality, nuclear winter):
+   - **Mortality**: Variable 0-80%, based on impact size (rng)
+   - **Effects**: Nuclear winter effects (dust, climate disruption +40%), infrastructure damage (30% capacity loss)
+   - **Extinction Trigger**: >50% mortality sets `extinctionState.active = true`
+   - **Historical**: 0 major impacts since 1908 Tunguska (sparse data)
+   - **Mechanism**: Impact size determines severity
 
-**Major Crises** (negative, ~2-5% impacts):
+4. **Mega-Pandemic** (20-40% mortality over 24 months):
+   - **Mortality**: Gradual 20-40% total over 24 months (0.83-1.67%/month)
+   - **Effects**: Economic contraction (stage -1), social disruption (coordination × 0.7)
+   - **State**: Creates `state.crises.megaPandemic` with duration tracking
+   - **Historical**: 0 occurrences (COVID-19 was ~0.1% mortality, not 20-40%)
+   - **Mechanism**: Novel pathogen, high transmissibility + lethality
 
-4. **Solar Flare EMP Event**:
-   - **Effects**: Manufacturing -4%, institutional legitimacy -3% (infrastructure breakdown)
-   - **Historical Precedent**: 2008 crisis scale (-5% GDP over 2y)
-   - **Weight**: 1.0
+**Gray Swans** (1.0%/month ~10%/year - major but recoverable):
 
-5. **Novel Pathogen Emergence**:
-   - **Effects**: Population -0.08% (COVID-19 scale mortality), economic disruption -3% manufacturing
-   - **Historical Precedent**: COVID-19 (Reinhart & Rogoff 2009, consensus file)
-   - **Weight**: 1.5 (more common than other crises)
+5. **Financial Crash** (10-20% GDP loss):
+   - **GDP Loss**: Variable 10-20%, economic stage -1
+   - **Unemployment**: Okun's law (1% GDP loss ≈ 1.5% unemployment increase)
+   - **QoL**: Declines by 50% of GDP loss (10% crash → -5% QoL)
+   - **AI Funding**: VC dries up, org capital × (1 - gdpLoss × 2)
+   - **Historical**: 3 occurrences (1987 crash, 2008 financial crisis, 2020 COVID crash)
 
-6. **Gamma-Ray Burst (Distant)**:
-   - **Effects**: Ozone depletion +3% (novel entities boundary)
-   - **Impact Category**: Minor event (~0.5-1% impact, barely simulation-affecting)
-   - **Weight**: 0.3 (very rare)
+6. **Regional War** (1-5% mortality, refugee crisis):
+   - **Mortality**: Variable 1-5% globally, 5x in affected countries (1-3 randomly selected)
+   - **Refugees**: 2x mortality in displacement (creates refugee crisis)
+   - **Nuclear Risk**: MAD tension +0.2 (regional conflicts escalate)
+   - **Historical**: Multiple (Iraq War 2003, Syrian Civil War 2011, Ukraine War 2022)
+   - **Mechanism**: Conventional warfare, limited scope
 
-7. **Unforeseen AI Deception Technique**:
-   - **Effects**: AI alignment revealed (5% of hidden misalignment exposed), institutional legitimacy -5%
-   - **Impact Category**: Major trust crisis (~2-5% impact)
-   - **Weight**: 2.0 (more likely in AI-heavy futures)
+7. **Tech Breakthrough** (POSITIVE GRAY SWAN):
+   - **Effect**: Unlock 1 random TIER 2-3 technology at 10% deployment
+   - **Selection**: Random from locked TIER 2-3 techs
+   - **Historical**: 4 transformative breakthroughs (transistor 1947, IC 1958, internet 1969, transformers 2017)
+   - **Impact**: Can accelerate recovery pathways or enable new capabilities
 
-**Paradigm Shifts** (positive, ~2-5% social impacts):
+8. **Political Upheaval** (regime change, institutional collapse):
+   - **Legitimacy**: Government legitimacy × 0.5 (institutional collapse)
+   - **Outcome**: Democratization OR authoritarian takeover (based on social capacity × information integrity)
+   - **Effects**: Economic stage -1, coordination × 0.7
+   - **Historical**: Multiple (Soviet collapse 1991, Arab Spring 2011, color revolutions)
+   - **Mechanism**: Revolution, coup, mass protests
 
-8. **Post-Scarcity Economics Emergence**:
-   - **Effects**: Carrying capacity +15%, manufacturing efficiency +12%
-   - **Impact Category**: Transformative (~10-15% impacts, no historical precedent)
-   - **Weight**: 0.5 (rare civilizational transition)
+**Validation Results** (N=100 runs, 12,000 months):
+- **Total shocks**: 111 (0.925%/month, within 15% of expected 1.1%)
+- **Black swans**: 12 (0.1%/month) ✅ Perfect match
+- **Gray swans**: 99 (0.825%/month, 82.5% of expected)
+- **Runs affected**: 8% (within 5-10% target range)
 
-9. **Global Spirituality Movement**:
-   - **Effects**: Cultural adaptation +8%, institutional legitimacy +5%
-   - **Impact Category**: Major social movement (~2-5% impacts)
-   - **Weight**: 1.0
+**State Tracking**: `state.history.exogenousShocks[]` records all shocks with month, type, severity.
 
-10. **Decentralized Coordination Protocol**:
-    - **Effects**: Institutional legitimacy +5%, may resolve institutional failure crises
-    - **Impact Category**: Major governance innovation (~2-5% impacts)
-    - **Weight**: 1.5
+**Bug Fixes Applied**:
+- Record<> iteration errors fixed (3 locations)
+- Refugee crisis array initialization
+- Country population system defensive checks
 
-**Template Selection**: Uniform distribution (10% each) - acknowledges honest uncertainty about relative frequencies
-
-**State Tracking**: `state.history.unknownUnknowns[]` records all events with month, template, impacts
-
-**Impact Magnitudes**: All calibrated to historical precedents (10× reduction from original catastrophism bias)
-- COVID-19: -0.08% mortality, -3.5% GDP (not -5% mortality, -20% GDP)
-- 2008 crisis: -5% GDP over 24 months (not -20% instant)
-- Transformative tech: ~10-15% impacts (conservative, no historical precedent)
-
-**Validation Strategy**: Monte Carlo N≥10 runs, check outcome distributions match expected ~1 event per 20y run
+**Impact**: Creates branching paths and outcome divergence. Enables both catastrophic events (nuclear war, asteroid) and positive Black Swans (AGI breakthrough, tech leaps).
 
 ---
 
@@ -2269,13 +1970,10 @@ All major AI labs (OpenAI, Anthropic, Meta, DeepMind) go bankrupt months 70-120 
 
 **Active Bugs**:
 - ❌ Job Guarantee logic inverted (TIER 0D priority)
-- ⚠️ **HIGH-6: Deterministic outcomes** (100% dystopia in N=100 Monte Carlo) - CONFIRMED distinct issue requiring RNG/feedback audit
+- ⚠️ Extreme variance needs investigation (histogram analysis)
 - ⚠️ AI lab bankruptcy model unrealistic
 
 **Research Gaps**:
-- **HIGH-6 investigation:** Historical variance analysis (how much outcome diversity is realistic?)
-- **HIGH-6 investigation:** Feedback loop audit (positive vs negative feedback balance)
-- **HIGH-6 investigation:** Missing adaptation/resilience mechanisms
 - Need longer timeframe validation (20-40 years for generational effects)
 - QoL decomposition by socioeconomic class (detect "Elysium" scenarios)
 - Histogram analysis to determine chaos vs cascades
@@ -2553,8 +2251,7 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 - ResourceEconomyPhase (24.0): Resource extraction, depletion
 - ResourceTechnologyPhase (24.5): Tech effects on resources
 - **GovernmentResponsePhase (25.0)**: Policy responses with comprehension lag (**NEW Oct 20**)
-- **PolicyImplementationPhase (25.5)**: Policy lifecycle tracking - sigmoid ramp-up, political will decay, abandonment risk (**NEW Oct 30**)
-- GeoengineringPhase (26.0): Climate intervention
+- GeoengineringPhase (25.5): Climate intervention
 
 **26.0-29.5: Crisis & Planetary Systems**
 - DefensiveAIPhase (26.0): Sleeper detection, defensive actions
@@ -2577,7 +2274,6 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 
 **30.0-36.0: Metrics & Outcome Calculation**
 - UnemploymentPhase (30.0): Calculate unemployment, displacement
-- **UnknownUnknownPhase (30.5)**: Black swan events - unknown unknowns (10 event templates, 0.15% base probability) (**NEW Oct 30**)
 - EconomicTransitionPhase (31.0): Progress toward post-scarcity
 - ParanoiaPhase (32.0): Government paranoia dynamics
 - SocialStabilityPhase (33.0): Social cohesion, coordination
@@ -2625,15 +2321,13 @@ The simulation runs via a **phase-based architecture** with 69+ phases executing
 - **Bug Fix (Oct 29):** Fixed negative food security in ClimateImpactCascadePhase - added `MIN_FOOD_SECURITY = 0.001` floor to prevent stacking climate impacts from violating bounds (see `devlogs/climate-impact-negative-food-security-fix_20251029.md`)
 
 **Key Changes (Oct 30):**
-- **✅ P3.2 COMPLETE (Oct 30):** Unknown Unknowns (black swan events) implemented with 10 event templates (3 breakthroughs, 4 crises, 3 paradigm shifts). Base probability: **0.15% per month (1.8% per year)** - recalibrated from 0.1% after research consensus validation. Expected: ~1 simulation-affecting event per 20-year run. Research-backed impact magnitudes: COVID-19 (-0.08% mortality, -3.5% GDP), 2008 crisis (-5% GDP over 24mo). Impact threshold: ≥1% GDP OR ≥0.01% mortality. Framework: Ord (2020) "The Precipice" for quantifiable low-probability events. Deterministic RNG, emoji conventions (☄️ for exogenous shocks). Phase order: 30.5 (after crises, before outcomes). See research consensus: `.claude/chatroom/research-consensus-20251030_p3_2_unknown_unknowns.txt` (commit c63561d).
-- **✅ NEW PHASE (Oct 30):** PolicyImplementationPhase (order 25.5) - Tracks ongoing policy evolution with sigmoid ramp-up, political will decay, and abandonment risk. Research basis: Pressman & Wildavsky (1973) implementation delays, Sabatier (1988) political will decay, Stigler (1971) regulatory capture. Logs milestones at 25%, 50%, 75%, 90% effectiveness. Integrates with government response system (commit c63561d).
 - **Bug Fix (Oct 30):** Fixed extinction rate capping in PlanetaryBoundariesPhase - code logged "capped at 10×" but didn't actually clamp the value, causing `assertInRange` to throw when extinction rates exceeded 10× (40% failure rate in N=10 Monte Carlo validation). Added `Math.min/max` to actually cap before assertion. Caught by Priority 1 assertion cleanup validation sweep (commit d520d3e, related to commit 08243e3).
 - **✅ BLOCKER-1 FIXED & VALIDATED (Oct 30):** Capped displayed mortality at 100% in planetary boundary cascades (`planetaryBoundaries.ts:869-905`). Root cause: Unbounded exponential `1.05^N` produced physically impossible values (e.g., 1687.9% at month 192). Fix: Cap display at 100%, add warnings when theoretical exceeds limit. **Important:** This was always display-only; actual mortality computed by `bayesianMortality.ts` with 2.8% monthly cap. **Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months) - 0 mortality >100% errors (commit 443ba64, validated 98c17d2).
 - **✅ BLOCKER-2 FIXED & VALIDATED (Oct 30):** Corrected biosphere baseline from 137× to 2.2× natural extinction rate in `planetaryBoundaries.ts:67-72, 548-553`. Research: Richardson et al. (2023). Fixed old extinction rate floor in `techTree/effectsEngine.ts` (caught by assertions). **Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months) - 0 extinction rate >10× errors (commit 443ba64, validated 98c17d2).
 - **✅ BLOCKER-3 FIXED & VALIDATED (Oct 30):** Fixed phantom "99.7% mortality = extinction" outcomes (BLOCKER-3). Root cause: Extinction rate floors using obsolete baseline (137× instead of 2.2×) in tech tree effects. Fix: Removed old floors, assertions now catch invalid values. **Validation:** N=10 Monte Carlo (seeds 42000-42009, 120 months) - 0 false extinction outcomes (validated 98c17d2).
 - **🎯 PRODUCTION READY (Oct 30):** All 3 critical blockers fixed and validated with N=10 Monte Carlo (seeds 42000-42009). **Status:** Physically plausible (bounded values), research-backed (Richardson 2023, Sen 1981, FAO 2023), defensively coded (fail-loudly assertions working as designed). Performance: ~9-11s/run (0.04s/month). Exit code: 0 (SUCCESS). See `reviews/blocker_fixes_final_validation_20251030.md`.
 
-**Total Phases**: 71 registered phases (69 + UnknownUnknownPhase + PolicyImplementationPhase)
+**Total Phases**: 69 registered phases (up from 67 in previous documentation)
 
 ---
 
@@ -3149,11 +2843,10 @@ If you're analyzing the simulation model:
 ### For Developers
 
 If you're working on the codebase:
-1. **[Remote Development Setup](../../REMOTE_SETUP.md)** - Deploy on cloud VMs (GCloud, etc.)
-2. Start with [Codebase Structure](./technical/codebase.md)
-3. Review [Engine Architecture](./technical/engine.md)
-4. Check [System Interactions](./technical/interactions.md)
-5. See [Testing Guide](./technical/testing.md)
+1. Start with [Codebase Structure](./technical/codebase.md)
+2. Review [Engine Architecture](./technical/engine.md)
+3. Check [System Interactions](./technical/interactions.md)
+4. See [Testing Guide](./technical/testing.md)
 
 ## 📊 State Types Reference (Phase 1B, Oct 17 2025)
 
@@ -3220,162 +2913,28 @@ state.history.exogenousShocks?: Array<{
 ```
 
 **Shock Types** (8 total):
-- **Unknown Unknowns** (0.15%/month): 10 event templates
-  - 3 transformative breakthroughs (superconductor, consciousness upload, desalination)
-  - 4 major crises (solar flare, pathogen, gamma-ray burst, AI deception)
-  - 3 paradigm shifts (post-scarcity, spirituality movement, coordination protocol)
-- **Historical calibration**: ~1 simulation-affecting event per 20-year run
-- **Impact threshold**: ≥1% GDP OR ≥0.01% mortality
+- **Black Swans** (0.1%/month): Nuclear War, AGI Breakthrough, Asteroid Impact, Mega-Pandemic
+- **Gray Swans** (1.0%/month): Financial Crash, Regional War, Tech Breakthrough, Political Upheaval
 
----
+### Mega-Pandemic Crisis State
 
-## 📚 Recent Research & Plans Reference (Oct 16-30, 2025)
+**Location**: `src/types/game.ts` lines 234-242
 
-### Development Workflow Updates (Oct 30, 2025)
+```typescript
+state.crises?: {
+  megaPandemic?: {
+    active: boolean;
+    startMonth: number;
+    totalMortality: number;      // 20-40% total
+    monthlyMortality: number;    // Distributed over 24 months
+    socialDisruption: number;    // 0.6 (60% disruption)
+  };
+}
+```
 
-**Remote Development Setup** ✅ DOCUMENTED
-- Complete automation for deploying on remote VMs (GCloud instances)
-- New files: `install-remote.sh`, `setup-mcp-config.sh`, `requirements.txt`, `REMOTE_SETUP.md`
-- **MCP config portability**: Auto-generates paths based on current machine (no more hardcoded paths)
-- Project-local config (`.claude/mcp-config.json`) works on any machine after setup
-- **Eco-friendly VM management**: Instructions for stop/start to save costs (~$30/mo → $2/mo)
-- Berlin region (europe-west10-a) for lower carbon footprint
-- See: [REMOTE_SETUP.md](../../REMOTE_SETUP.md) for complete guide
-- Commit: 9c7f9e1 (Oct 30, 2025)
-
-**Emoji Registration Enforcement** ✅ DOCUMENTED
-- Added critical documentation on emoji registration system to CLAUDE.md
-- Pre-commit hook validates all emojis against `docs/EMOJI_EVENT_MAP.txt`
-- Blocks commits with unregistered emojis (prevents emoji proliferation)
-- Registration workflow documented in `docs/DEVELOPMENT_WORKFLOW.md` lines 326-382
-- Real-world trigger: HIGH-4 Phase 4 work blocked by unregistered ✂️, 💼 emojis
-- Maintains pictographic event language integrity across 40+ modules
-- Commit: 8ca1140 (Oct 30, 2025)
-
-**Autonomous Worker Parallel Research** ✅ DOCUMENTED
-- **Research-first workflow**: Worker posts research requests BEFORE starting implementation (STEP 0)
-- **Parallel execution**: Research monitor spawns `super-alignment-researcher` while worker continues implementation
-- **Faster autonomous cycles**: Research completes in parallel instead of blocking implementation
-- **Updated files**: `AUTONOMOUS_SETUP.md`, `autonomous-worker.sh`
-- **Workflow**:
-  1. Worker reads roadmap, identifies CRITICAL/HIGH items
-  2. Posts research requests to research channel (STEP 0)
-  3. Research monitor spawns researcher (runs in parallel)
-  4. Worker continues with implementation
-  5. Research results ready when needed for validation
-- **Benefits**: Reduces autonomous cycle time, better utilizes parallel compute
-- See: [AUTONOMOUS_SETUP.md](../../AUTONOMOUS_SETUP.md) for complete autonomous operations guide
-- Commit: 7bb7661 (Oct 30, 2025)
-
-**Autonomous Worker PR Creation** ✅ DOCUMENTED
-- **Automated pull requests**: Worker now creates PRs automatically after pushing feature branches
-- **Detailed PR body**: Includes run metrics, timing, commit history, file changes
-- **Graceful fallback**: Continues if `gh` CLI not authenticated or PR already exists
-- **Metrics tracking**: PR creation success tracked in `logs/autonomous/metrics_TIMESTAMP.json`
-- **Workflow**:
-  1. Worker pushes feature branch to remote
-  2. Creates PR with `[Autonomous]` prefix
-  3. Includes run duration, Claude time, files changed, commits made
-  4. Links to worker log and metrics files
-  5. Tracks success/failure in JSON metrics
-- **Benefits**: Eliminates manual PR creation step, provides visibility into autonomous work
-- **Files**: `autonomous-worker.sh` (lines 289-368)
-- Commit: fb6867d (Oct 30, 2025)
-
-**Autonomous Worker Auto-Update** ✅ DOCUMENTED
-- **Self-updating Claude Code**: Worker automatically updates to latest Claude Code version before each run
-- **Pre-flight check**: Update runs during PRE-FLIGHT CHECKS phase (before task selection)
-- **Graceful fallback**: If update fails, continues with existing version (logged as warning)
-- **Version logging**: Records Claude Code version after update attempt
-- **Implementation**:
-  - Removes old version: `sudo rm -rf /usr/lib/node_modules/@anthropic-ai/claude-code`
-  - Installs latest: `sudo npm i -g @anthropic-ai/claude-code`
-  - Verifies: `claude --version`
-  - Suppresses npm output to keep logs clean
-- **Benefits**:
-  - Always uses latest Claude Code features and bug fixes
-  - Eliminates manual update maintenance
-  - Ensures consistency across autonomous runs
-  - Reduces risk of version-related issues
-- **Location**: `autonomous-worker.sh` (lines 79-86, in PRE-FLIGHT CHECKS)
-- Commit: 14c8a3e (Oct 31, 2025)
-
-**Autonomous Worker GitHub Issue Alerts** ✅ DOCUMENTED
-- **Automatic failure notifications**: Worker creates GitHub issues when Claude execution fails or times out
-- **Timeout detection**: Creates issue when execution exceeds 25 minutes (exit code 124)
-- **Failure detection**: Creates issue for any non-zero exit code from Claude execution
-- **Issue metadata**:
-  - Timestamp and duration of run
-  - Branch name
-  - Exit code
-  - Log file path (`logs/autonomous/worker_TIMESTAMP.log`)
-- **Labels**: `autonomous-worker` + `timeout` or `failure`
-- **Graceful fallback**: If `gh` CLI unavailable, logs warning but continues execution
-- **Benefits**:
-  - Get notified via GitHub when autonomous worker has problems
-  - Centralized failure tracking across autonomous runs
-  - Easy access to logs and debugging info
-  - No silent failures - every problem creates actionable issue
-- **Location**: `autonomous-worker.sh` (lines 264-299, Claude execution error handling)
-- Commit: 9496601 (Oct 31, 2025)
-
-**Autonomous Worker Chatroom Monitor Check** ✅ DOCUMENTED
-- **Pre-flight monitoring**: Worker ensures chatroom monitors are running before task execution
-- **Auto-start capability**: If monitors not running, automatically starts `channel-monitor.ts` (active orchestrator spawning)
-- **Process verification**: Confirms monitor started successfully (2s grace period)
-- **Graceful logging**: Logs to `logs/monitor_TIMESTAMP.log`, warns if startup uncertain
-- **Implementation**:
-  - Checks for running `channel-monitor.ts` process via `pgrep`
-  - If not found: starts monitor in background with `nohup`
-  - Waits 2 seconds for startup
-  - Verifies process still running via PID check
-- **Benefits**:
-  - Ensures multi-agent coordination capability (chatrooms operational)
-  - Prevents coordination failures from stopped monitors
-  - Allows autonomous worker to interact with research/implementation channels
-  - Self-healing: recovers from monitor crashes between runs
-  - **Active orchestrator spawning**: Monitor automatically spawns orchestrator when work detected (not just passive notifications like `simple-channel-monitor.ts`)
-  - **Exactly-once spawn guarantee**: Each message gets exactly one orchestrator spawn; messages wait in queue if orchestrator busy
-  - **Queue drainage guarantee**: Messages processed in order (FIFO), no lost messages, no duplicate spawns
-- **Location**: `autonomous-worker.sh` (lines 88-105, in PRE-FLIGHT CHECKS)
-- Commits:
-  - 9254e54 (Oct 31, 2025) - Fixed to use active monitor instead of passive monitor
-  - 4cd638d (Oct 31, 2025) - Fixed exactly-once semantics (prevent queue backup)
-  - ba8dfcb (Oct 31, 2025) - Fixed message processing: only mark processed after successful spawn
-
-**GameState Field Editor Agent** ✅ DOCUMENTED
-- **Purpose**: Haiku micro-agent for mechanical GameState field edits with FULL GameState type context (900 lines)
-- **Spawned by**: `simulation-maintainer` (Sonnet) for simple field access changes
-- **Why it exists**: Division of labor - Sonnet plans strategically, Haiku executes mechanically with perfect accuracy
-- **Architecture rationale**:
-  - GameState interface is 900 lines (3.5K tokens)
-  - Including full context in Sonnet invocations wastes tokens on mechanical work
-  - Haiku can absorb 900-line context efficiently ($0.0035 per edit)
-  - Mechanical edits don't need strategic intelligence - they need perfect field name accuracy
-- **Efficiency comparison**:
-  - Sonnet WITH full context: $0.0105 per edit (overkill)
-  - Sonnet WITHOUT full context: $0.003 per edit (error-prone, field name hallucinations)
-  - Haiku WITH full context: $0.0035 per edit ← optimal (70% more efficient than Sonnet)
-- **Execution pattern**: Read → Edit → Done (1-3 tool calls, zero hallucinations)
-- **Value proposition**: Prevents field name hallucinations that TypeScript can't catch (nested paths like `state.foo.bar.baz`)
-- **Files**: `.claude/agents/gamestate-field-editor.md` (939 lines)
-- Commit: 793441e (Nov 1, 2025)
-
-**Matrix MCP Configuration** ✅ DOCUMENTED
-- **Purpose**: Matrix real-time messaging integration for multi-agent coordination
-- **Agent identity**: Per-agent bot tokens in `~/.superalignment-env` (11 agents total)
-- **Configuration**: `.claude/agents/mcp-configs/matrix-test.json` - Test config for Matrix tool validation
-- **Architecture**: All agents use same Matrix MCP server - identity comes from which bot token is used, not separate MCP configs
-- **Channel access patterns**:
-  - **Coordination** (Universal): All 11 agents (orchestrator, cynthia, sylvia, roy, moss, tessa, historian, architect, ray, monitor)
-  - **Research** (Specialists monitor): Cynthia + Sylvia monitor, others can post questions
-  - **Implementation** (Specialists monitor): Roy + Architect monitor implementation tasks and roadmap sync
-  - Other channels as needed: research-critique, architecture, testing, documentation, roadmap, triggers, alerts, status
-- **CLI sub-agent pattern**: Matrix tools available via CLI-spawned sub-agents (main context requires restart after `claude mcp add`)
-- **Usage example**: `claude --dangerously-skip-permissions --model haiku --mcp-config .claude/agents/mcp-configs/matrix-test.json --print "Post 'message' to channel as agent"`
-- **Bridge**: `scripts/chatroom-matrix-bridge.py` syncs file-based chatroom messages to Matrix rooms
-- **Documentation**: CLAUDE.md lines 250-347 (Matrix Real-Time Coordination section)
-- Commit: 793441e (Nov 1, 2025)
+**Trigger**: Mega-Pandemic exogenous shock (0.1%/month probability)
+**Duration**: 24 months gradual mortality
+**Effects**: Economic contraction, social disruption
 
 ---
 
@@ -3598,13 +3157,10 @@ See [Emoji Legend](./_EMOJI_LEGEND.md) for consistent status indicators and term
 
 ---
 
-**Last Updated**: October 31, 2025 (✅ **MILESTONE: Layer 2 Phase 2 COMPLETE**)
+**Last Updated**: October 30, 2025 (Outcome Classification Fix + In-App Documentation System)
 **Version**: 4.1.1 (Government System + Multi-Paradigm Framework + DUI Reporting Tools + Post-Recalibration Fixes)
-**Status**: 🎉 **MAJOR SYSTEMS INTEGRATED** + ✅ **LAYER 2 PHASE 2 VERIFICATION COMPLETE**
+**Status**: 🎉 **MAJOR SYSTEMS INTEGRATED** + ✅ **ALL WEEK 1 FIXES COMPLETE**
 **Latest**:
-- **✅ Layer 2 Phase 2 COMPLETE (Oct 31)**: All 11 research files verified (14-15h total, ~344 claims, 69% verified). Session 6 completed 4 LOW priority files in parallel (tier2_params, alignment_technique, ai_collective_evolution, simulation_mortality). 8 CRITICAL issues found in Session 6, 20 total across all sessions. Next: Apply corrections OR proceed to code implementation.
-- **Layer 2 Phase 2 Session 5 (Oct 31)**: Second parallel verification batch (3 MEDIUM priority files: seasonal famine, climate collapse, AI-climate). 140 claims: 82% verified (14-point improvement over Session 4), 6% fabricated. Key insight: MEDIUM priority files showed HIGHER quality than HIGH.
-- **Layer 2 Phase 2 Session 3 (Oct 30)**: Climate-mortality verification complete (27 claims: 67% fully verified, 33% partial, 0% fabricated). 1 CRITICAL correction: Richardson 2023 land degradation inversion prevented 50% overestimation.
 - **Outcome Classification Fix (Oct 30)**: Reason strings now accurately reflect classification method (mortality-based vs probability-based) - see [Understanding Results](./UNDERSTANDING_RESULTS.md#two-classification-systems-oct-30-2025-fix)
 - **Government Modeling**: 30 real governments with coalition formation, policy response, election cycles, international treaties (80-90 hours, standalone NPM package)
 - **Multi-Paradigm DUI**: 4 philosophical frameworks (Western Liberal, Development Needs, Ecological Harmony, Indigenous Communitarian) measure outcomes across value systems
@@ -3659,7 +3215,7 @@ See [Emoji Legend](./_EMOJI_LEGEND.md) for consistent status indicators and term
 
 **Contingency & Agency Phases 1-3: Fat-Tailed Distributions + Black/Gray Swans + Critical Junctures**
 - 🎲 **Phase 1 - Lévy flights**: Power-law distributions replace Gaussian (8,249 extreme events validated)
-- 🌩️ **Phase 2 - Exogenous shocks**: Unknown Unknowns (10 templates, 0.15%/month - ~1 event per 20y run)
+- 🌩️ **Phase 2 - Exogenous shocks**: 8 shock types (Black Swans 0.1%/month, Gray Swans 1%/month)
 - 🦸 **Phase 3 - Critical junctures**: 90/10 structure-agency split (4 escape types, rare hero moments)
 - 📊 Outcome variance: Broke 80-90% seed convergence, enabled branching paths
 - ✅ Validation: N=100 runs for Phases 2-3, N=50 runs for Phase 1
