@@ -18,20 +18,51 @@ The simulation asks: **What happens after we solve AI alignment?** Will we achie
 
 ## 🚀 Project Status
 
+<<<<<<< HEAD
 **🟢 4-WEEK CRITICAL PATH COMPLETE - WEEK 5 READY** (November 6, 2025 Evening)
 
 **SYSTEM HEALTH:**
+<<<<<<< HEAD
 - **Research Quality:** A (100% peer-reviewed, automated currency pipeline, 0 CRITICAL items) ✅ EXCELLENT
 - **Implementation Fidelity:** A- (zero false positives, one real bug caught) ✅ IMPROVED (C-→A-, +3 letter grades)
 - **Architecture Health:** 8.7/10 ✅ HEALTHY (improved from 7.0→8.7, +24% improvement)
 - **System Trajectory:** 🟢 SUSTAINABLE - Ready for WEEK 5 modeling refinements
+=======
+- **Research Quality:** A- (100% peer-reviewed, automated currency pipeline, 3 CRITICAL Layer 2 issues in mortality stabilizers) ⚠️ DEGRADED from A
+- **Implementation Fidelity:** A- (stable, research-backed, defensive) ✅ IMPROVED from B+
+- **Architecture Health:** 8.5/10 ✅ IMPROVED from 8.0/10
+- **System Trajectory:** Sustainable - preventive infrastructure operational, complexity controlled, Layer 2 remediation needed
+>>>>>>> origin/auto/researcher-20251106_193001
 
-**🔬 PRIMARY DISCOVERY - Variance Amplification (Nov 6 Evening):**
-Research debate session (Sylvia vs Cynthia) identified variance amplification as ROOT CAUSE of 100% dystopia convergence. Current 10× cap is 5-10× too conservative vs empirical evidence (financial crises: 40×, ecosystems: 100×, disasters: 200×, Scheffer et al. 2024: 15-200×). Research-backed fix: increase to 50-100× cap. Expected impact: Mortality 43-58% → 60-75%, outcome diversity should improve. This is NOT a quality issue with 4-week sprint (which achieved all goals) - this is a MODELING ASSUMPTION that predates the sprint. See: [`reviews/research-debate-synthesis_nov6_evening.md`](/reviews/research-debate-synthesis_nov6_evening.md) (372 lines, comprehensive analysis + action plan)
+**✅ RESOLVED (Nov 6, Commit 474f590) - Variance Amplification Fix:**
+Variance amplification increased from 10× → 100× based on empirical evidence (financial crises: 40×, ecosystems: 100×, disasters: 200×, Scheffer et al. 2024: 15-200×). This was identified as ROOT CAUSE of 100% dystopia convergence. Implementation includes:
+- **BifurcationLogicPhase.ts:** Cap increased to 100×, formula divisor changed from 0.1 → 0.01
+- **Assertion bug fix:** `assertPopulationMillion` → `assertInRange` for global cumulative death tracking (10B cap)
+- **Expected impact:** Mortality 43-58% → 60-75%, coefficient of variation ~2% → 20-40%
+- **Research basis:** Scheffer et al. 2024, financial crisis 2008 data, ecosystem collapse studies
 
+<<<<<<< HEAD
 **WEEK 5 PRIORITIES (HIGH - 2-3 days):**
 1. **Fix variance amplification** (10× → 50-100×) - ROOT CAUSE of outcome convergence
 2. **Monte Carlo validation** (N=20) - Verify outcome diversity or confirm research-backed convergence
+=======
+**🟡 WEEK 4 PLANNING COMPLETE - IMPLEMENTATION GAPS IDENTIFIED** (November 6, 2025)
+
+**SYSTEM HEALTH:**
+- **Research Quality:** A (100% peer-reviewed, automated currency pipeline, 0 CRITICAL items) ✅ EXCELLENT
+- **Implementation Fidelity:** B+ (frameworks exist, but adoption incomplete) ⚠️ GAPS IDENTIFIED
+- **Architecture Health:** 7.5/10 ⚠️ CRITICAL gaps (86% phases lack assertions, integration gaps)
+- **System Trajectory:** Planning complete, but 5-8 days CRITICAL work + 2-3 weeks consolidation ahead
+
+**⚠️ CRITICAL METHODOLOGICAL REVIEW (Nov 6, 2025):**
+Research Skeptic (Sylvia) challenges foundational assumptions in comprehensive critique. Key concerns: 14% assertion coverage (86% unvalidated), 19 unresearched parameters, missing critical systems (supply chains, financial contagion, pollinators), 100% dystopia convergence suggesting systematic pessimism bias. Recommends FULL STOP on features, validation sprint, parameter audit, variance investigation. See: `reviews/research-debate-session_20251106_followup.md` (264 lines)
+>>>>>>> origin/auto/worker-20251106_200001
+=======
+See: [`reviews/research-debate-synthesis_nov6_evening.md`](/reviews/research-debate-synthesis_nov6_evening.md) (comprehensive analysis + action plan)
+
+**WEEK 5 NEXT PRIORITY:**
+- **Monte Carlo validation** (N=20) - Verify outcome diversity improvement with 100× cap
+>>>>>>> origin/auto/worker-20251106_220001
 
 **⚠️ WEEK 3 TASK 7 PARTIAL: State Validation Framework** (7 hours vs 3 days target - framework created but adoption incomplete)
 - **Status:** Framework created and validated, but only 14% phase adoption (16/117 phases)
@@ -116,7 +147,11 @@ Research debate session (Sylvia vs Cynthia) identified variance amplification as
 - **Week 4:** Phase consolidation plan, Research pipeline (2/2 plans complete, implementation ahead) ⚠️
 - **Overall Velocity:** 6-8× faster planning than estimated (35h actual vs ~240h estimated)
 - **Reality Check (Nov 6):** Planning 100% complete (A+ grade), Implementation 14-26% adopted (B+ grade)
+<<<<<<< HEAD
 - **Final Metrics:** Research A (A-→A), Implementation A- (C-→A-), Architecture 8.7/10 (7.0→8.7), Sustainable ✅
+=======
+- **System Health:** Research A ✅, Implementation B+ ⚠️, Architecture 7.5/10 ⚠️, CRITICAL work ahead (5-8 days)
+>>>>>>> origin/auto/worker-20251106_200001
 
 **Architectural Honesty:** Fast planning created excellent frameworks, but comprehensive assessment revealed adoption gaps. State validation claimed "95%+ coverage" but actual 14% (16/117 phases). Phase dependencies claimed "critical paths protected" but only 26% coverage (30/117 phases). Identified gaps BEFORE catastrophic failure - this is success of a different kind.
 
@@ -516,7 +551,7 @@ Commit: 5c6e9d0 (Nov 6, 2025)
 
 Addressed **HIGH-1** from architecture review (architecture-post-week4-integration-review_20251106.md):
 
-**Problem Solved:** State validation enforced hard bounds (e.g., mortality 0-100%) but bifurcation logic can amplify variance by 1×-10× near tipping points, causing false positive validation errors.
+**Problem Solved:** State validation enforced hard bounds (e.g., mortality 0-100%) but bifurcation logic can amplify variance by 1×-100× near tipping points, causing false positive validation errors. (Updated Nov 6: variance cap increased from 10× → 100×)
 
 **Implementation:** `ClimateImpactCascadePhase.ts` (commit ec4f3fb)
 
@@ -535,7 +570,9 @@ Addressed **HIGH-1** from architecture review (architecture-post-week4-integrati
 
 3. **Research foundation:**
    - Scheffer et al. (2014): Critical slowing down near tipping points
+   - Scheffer et al. (2024): 15-200× variance amplification in real regime shifts
    - Richardson et al. (2023): Variance amplification in bifurcating systems
+   - Empirical evidence: Financial crises (40×), ecosystem collapses (100×), disaster cascades (200×)
 
 **Integration Status:**
 - ✅ State validation ↔ Bifurcation: Conflict resolved (was HIGH-1)
@@ -743,7 +780,7 @@ Three comprehensive assessments completed, revealing dual existential threats:
   - **State capacity collapse:** Sylvia's 2.5°C threshold NOT consensus (Hansen says 2-3°C range)
   - **Expected mortality shift:** 43-58% → 60-75% with variance fix
 - **Priority Recommendations:**
-  - HIGH: Fix variance amplification (BifurcationLogicPhase.ts: 10× → 50-100×)
+  - ✅ COMPLETE (Commit 474f590): Fixed variance amplification (BifurcationLogicPhase.ts: 10× → 100×)
   - MEDIUM-HIGH: Add Arctic abrupt thaw events + 3× regional amplification
   - MEDIUM: Irreversibility mechanics (topsoil, committed warming, recovery impossibility)
 - **Consensus:** 60-75% mortality is research-backed middle ground (not 43-58% optimism, not 75%+ floor)
@@ -999,6 +1036,21 @@ See: [`infrastructure_oct_nov_2025_COMPLETE_20251105.md`](/plans/completed/infra
   - **Next Steps**: Apply ~183 critical corrections, code implementation integration
   - See: Session summaries (8, 9, 11-16), remediation files (nuclear_decision_realism, ai_social_influence)
 
+**🔴 Mortality Stabilizer Layer 2 Verification** (November 6, 2025):
+- **Status**: ❌ **CRITICAL DISCREPANCIES FOUND** in centralized parameters (commit ec4f3fb)
+- **Parameters Verified**: 42 mortality stabilizer parameters (Ballester 2024, Cavalcanti 2025, GAO 2025, IOM 2024)
+- **Layer 1 (Citation Existence)**: ✅ PASSED - All 4 papers exist and are relevant
+- **Layer 2 (Claim Verification)**: ❌ **FAILED** - Major issues found:
+  - 🔴 **Cavalcanti 2025 Misinterpretation** (CRITICAL): Code models "donor availability tiers" but paper measures "USAID funding levels" - fundamentally different concepts
+  - 🔴 **Ballester 2024 Total Max Too High** (CRITICAL): Code claims 80% reduction, paper shows ~44% overall (simulation MORE optimistic than empirical data)
+  - 🔴 **IOM 2024 Values Not Found** (CRITICAL): 10 of 11 migration parameters NOT in World Migration Report 2024 (qualitative report, not quantitative)
+  - ⚠️ **GAO 2025 Weak Evidence** (correctly marked): 4% workforce verified, but mortality effectiveness estimates not in report
+- **Verified Parameters**: GAO 4% FEMA workforce (Nov 2024), Ballester ~44% heat adaptation general finding
+- **Action Items**: 8 items in UPDATE_QUEUE.md (3 CRITICAL, 3 HIGH, 2 MEDIUM)
+- **Files Created**: `research/mortality_stabilizers_layer2_verification_20251106.md` (8.7KB), `research/UPDATE_QUEUE.md` (updated)
+- **Impact**: Fundamental modeling errors identified requiring parameter corrections and additional research sources
+- See: [`research/mortality_stabilizers_layer2_verification_20251106.md`](/research/mortality_stabilizers_layer2_verification_20251106.md), [`research/UPDATE_QUEUE.md`](/research/UPDATE_QUEUE.md)
+
 ### Core Systems
 
 The fundamental building blocks of the simulation:
@@ -1081,14 +1133,20 @@ Implementation details and code references:
 | [📖 In-App Documentation](#-in-app-documentation-system-oct-29-2025) | ✅ | Interactive docs with far-future aesthetic (Oct 29, 2025) |
 | [🔍 Optional Chaining Audit](../../devlogs/optional_chaining_audit_20251030.md) | ✅ | Systematic audit of ?? and || fallback patterns (~30-40 high-risk patterns, cleanup plan) (Oct 30, 2025) |
 | [👨‍💻 Senior Dev Review](../../devlogs/senior_dev_review_optional_chaining_20251030.md) | ✅ | Detailed review of defensive fallbacks, priority files, unemployment paradox (Oct 30, 2025) |
-| [🛡️ State Validation Framework](#%EF%B8%8F-state-validation-framework) | ✅ | Assertion-based validation, research-validated bounds, 95%+ coverage, fail-loudly philosophy (Nov 6, 2025) |
+| [🛡️ State Validation Framework](#%EF%B8%8F-state-validation-framework) | ⚠️ | Assertion-based validation, research-validated bounds, 14% coverage (16/117 phases), fail-loudly philosophy (Nov 6, 2025) |
 | [🔬 Research Update Pipeline](../RESEARCH_PIPELINE.md) | ✅ | Automated research currency monitoring, weekly age audits, priority-based update queue, GitHub integration (Nov 6, 2025) |
 
 ## 🛡️ State Validation Framework
 
-**Status:** ✅ COMPLETE (Week 3, November 6, 2025)
-**Coverage:** 95%+ assertion coverage across critical paths
+**Status:** ⚠️ FRAMEWORK COMPLETE, ADOPTION INCOMPLETE (Week 3, November 6, 2025)
+**Coverage:** 14% (16/117 phases use assertion utilities) - **Gap: 101 phases unvalidated**
 **Philosophy:** "Fail loudly at source, not after propagation"
+
+**Reality Check (Nov 6 Architecture Review):**
+- ✅ Framework created and validated (assertion utilities work correctly)
+- ⚠️ Only 16 of 117 phases (14%) actually use the framework
+- ⚠️ 86% of phases still allow NaN/undefined propagation without detection
+- ⚠️ 3-5 days work required to complete adoption across all phases
 
 ### Overview
 
@@ -1267,25 +1325,57 @@ interface AssertionContext {
 
 ### Coverage Status
 
-**Overall Coverage:** 95%+ assertions across critical paths
+**Overall Coverage:** 14% (16/117 phases) - **CRITICAL GAP: 101 phases unvalidated**
 
-**By System:**
-- **Mortality phases:** 100% (all deaths → bayesianMortality assertions)
-- **Climate phases:** 100% (temperature, CO2, tipping points)
-- **Refugee system:** 100% (11 assertions added Week 3)
-- **Population dynamics:** 100% (regional-global consistency)
-- **AI capabilities:** 100% (discrete level validation)
-- **Economic systems:** 100% (GDP, growth rates, resource allocation)
-- **Planetary boundaries:** 100% (all 9 boundaries validated)
+**Reality Check (Nov 6 Architecture Review):**
+The claimed "95%+ coverage across critical paths" was based on the fact that assertion utilities exist and work correctly. However, comprehensive architecture audit revealed:
 
-**Phases with 100% Coverage:**
+- **Phases using assertions:** 16/117 (14%)
+- **Phases lacking assertions:** 101/117 (86%)
+- **Work required:** 3-5 days to add assertions to remaining phases
+
+**Systems with Assertions (16 phases):**
+- **Refugee system:** ✅ 100% (11 assertions added Week 3)
+- **Select mortality phases:** ✅ Partial (bayesianMortality validated)
+- **Select climate phases:** ✅ Partial (some temperature/CO2 checks)
+
+**Systems lacking Assertions (101 phases):**
+- ⚠️ Most climate phases
+- ⚠️ Most economic phases
+- ⚠️ Most AI capability phases
+- ⚠️ Most population dynamics phases
+- ⚠️ Most quality of life calculations
+- ⚠️ Most breakthrough technology phases
+
+**Example Phases with Assertions:**
 - BayesianMortalityResolutionPhase (15+ assertions)
+- RefugeeCrisesPhase (11 assertions added Week 3)
 - ClimateImpactCascadePhase (30+ assertions, exemplary)
 - RefugeeCrisisPhase (11 assertions)
 - WetBulbTemperaturePhase (8+ assertions)
 - TippingPointPhase (7 assertions)
 - PlanetaryBoundariesPhase (9 assertions)
 - FoodSecurityDegradationPhase (11 assertions)
+
+### Next Steps: Complete Adoption (3-5 days)
+
+**Priority 1: Audit all 101 unvalidated phases** (2-3 days)
+- Run `scripts/auditAssertionCoverage.ts` (if exists) or manual grep
+- Identify phases modifying critical state (population, AI capability, QoL, climate)
+- Document current validation gaps
+
+**Priority 2: Add assertions to high-risk phases** (2-3 days)
+- Phases calculating mortality, population, GDP
+- Phases modifying AI capabilities or breakthroughs
+- Phases updating climate state or planetary boundaries
+- Use existing patterns from the 16 validated phases
+
+**Priority 3: Monte Carlo validation** (1 day)
+- Run N=10 with new assertions
+- Verify zero false positives
+- Check that assertions catch real bugs (not just pass)
+
+**See:** [MASTER_IMPLEMENTATION_ROADMAP.md](/plans/MASTER_IMPLEMENTATION_ROADMAP.md) for CRITICAL-1 task details
 
 ### Quality Metrics
 
@@ -3762,9 +3852,15 @@ The simulation runs via a **phase-based architecture** with **116 phases** execu
   - **Problem:** 100% dystopia convergence in Monte Carlo runs - no variance despite stochastic events
   - **Root Cause:** Bifurcation variance calculation was orphaned (computed but not used by any phases)
   - **Solution:** Integrated variance amplification into 3 critical phases (ExogenousShock, StochasticInnovation, TippingPoint)
-  - **Mechanism:** Distance from thresholds → variance multiplier (0.2-2.0×) - near tipping points amplify small differences into divergent trajectories
+  - **Mechanism:** Distance from thresholds → variance multiplier - near tipping points amplify small differences into divergent trajectories
+  - **✅ UPDATED (Nov 6, Commit 474f590):** Variance cap increased from 10× → 100×
+    - **Formula:** `1.0 / (0.01 + normalizedDistance)` (was `1.0 / (0.1 + normalizedDistance)`)
+    - **Range:** At threshold: 100× amplification (was 10×), far from threshold: 1.1× (was 1×)
+    - **Research basis:** Scheffer et al. 2024 (15-200× observed), financial crises (40×), ecosystems (100×), disasters (200×)
+    - **Expected impact:** Mortality 43-58% → 60-75%, coefficient of variation ~2% → 20-40%
   - **Research Backing:**
     - Scheffer et al. (2014) - Critical slowing down, bifurcation points (foundational theory)
+    - Scheffer et al. (2024) - 15-200× variance amplification in real regime shifts
     - Richardson et al. (2023) - Planetary boundaries, tipping points
     - Keller et al. (2024) - Resilience heterogeneity creates differential outcomes
     - Forster et al. (2025) - Climate variance indicators (Earth Energy Imbalance doubled, accelerating warming)
@@ -5065,6 +5161,20 @@ state.history.exogenousShocks?: Array<{
 **Location**: `reviews/` directory
 
 Recent critical evaluations:
+- `reviews/research-debate-session_20251106_followup.md` - **CRITICAL METHODOLOGICAL CRITIQUE** (Nov 6, 2025)
+  - **Lead:** Sylvia (Research Skeptic)
+  - **Core Finding:** "Pessimism machine dressed as research tool"
+  - **Key Challenges:**
+    - 14% assertion coverage = 86% potentially computing garbage
+    - 19 [RESEARCH NEEDED] = 19 admitted parameter guesses
+    - Missing reality: supply chains, financial contagion, pollinators
+    - 100% dystopia convergence suggests systematic bias
+  - **Recommendations:** FULL STOP on features, validation sprint (100% assertions), parameter audit, variance investigation, add antifragile mechanisms
+  - **Impact:** Major methodological reset recommended - prioritize validation over features
+- `reviews/research-source-validation-audit_20251106.md` - Comprehensive research quality audit (Nov 6, 2025)
+  - **Status:** EXCELLENT - 0 CRITICAL items, all simulation sources <3yr old
+  - **Findings:** Strong citation culture, automated pipeline working, 19 placeholders (4 HIGH priority)
+  - **Cross-reference:** `reviews/tipping_threshold_verification_20251106.md` (Armstrong McKay 2022 verified)
 - `reviews/black-mirror-phase3-research-critique_20251016.md` (skeptical review)
 - Additional reviews in `research/` alongside research docs
 
